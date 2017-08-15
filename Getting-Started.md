@@ -1,6 +1,6 @@
-To begin testing CheerpJ you need to have the cheerp_preview.tar.gz/cheerp_preview.zip archive already on your system.
+To begin testing CheerpJ you need to have the ```cheerp_preview.tar.bz2```/```cheerp_preview.zip``` archive already on your system.
 
-Decompress the cheerpj preview archive anywhere, for example in ~/cheerpj_preview
+Decompress the cheerpj preview archive anywhere, for example in ```~/cheerpj_preview```
 
 # Basic HTML page for testing
 
