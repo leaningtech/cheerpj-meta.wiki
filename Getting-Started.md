@@ -2,30 +2,6 @@ To begin testing CheerpJ you need to have the ```cheerp_preview.tar.bz2```/```ch
 
 Decompress the cheerpj preview archive anywhere, for example in ```~/cheerpj_preview```
 
-# Basic HTML page for testing
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>CheerpJ test</title>
-    <script src="http://cheerpjdeploy.leaningtech.com/loader.js"></script>
-  </head>
-  <body>
-  </body>
-  <script>
-      cheerpjInit();
-      cheerpjCreateDisplay(800,600);
-      cheerpjRunMain("AppClass", "/app/application.jar:/app/dependency.jar"); 
-  </script>
-</html>
-```
-
-This page will initialize the CheerpJ system, create a graphical environment to contain all Java windows and then execute the ```main``` method of ```AppClass```. The second parameter of cheerpjRunMain is a ```:``` separated list of JARs where application classes can be found (the classpath). The ```/app/``` is a virtual file system mount point that reference the root of the web server this page is loaded from.
-
-With this basic setup CheerpJ can already run code by compiling it on the fly with the ```cheerpj.js``` compiler. You can generate much faster code ahead of time by using the ```cheerpjfy.py``` tool.
-
 # Converting a single JAR to a JAR.JS file
 
 ```cheerpjfy.py``` it's an helper script that automatically handles unpacking, compilation and optimization of  whole JAR files and it's the preferred way of compiling code using CheerpJ.
@@ -56,3 +32,26 @@ do
     ~/cheerpj_preview/cheerpjfy.py --deps one.jar:two.jar:three.jar $f
 done
 ```
+
+# Basic HTML page for testing
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>CheerpJ test</title>
+    <script src="http://cheerpjdeploy.leaningtech.com/loader.js"></script>
+  </head>
+  <body>
+  </body>
+  <script>
+      cheerpjInit();
+      cheerpjCreateDisplay(800,600);
+      cheerpjRunMain("AppClass", "/app/application.jar:/app/dependency.jar"); 
+  </script>
+</html>
+```
+This page will initialize the CheerpJ system, create a graphical environment to contain all Java windows and then execute the ```main``` method of ```AppClass```. The second parameter of cheerpjRunMain is a ```:``` separated list of JARs where application classes can be found (the classpath). The ```/app/``` is a virtual file system mount point that reference the root of the web server this page is loaded from.
+
+With this basic setup CheerpJ can already run code by compiling it on the fly with the ```cheerpj.js``` compiler. You can generate much faster code ahead of time by using the ```cheerpjfy.py``` tool.
