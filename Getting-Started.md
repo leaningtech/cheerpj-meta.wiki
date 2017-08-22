@@ -14,6 +14,12 @@ The basic usage is very simple:
 
 This command will generate a file called ```application.jar.js```. CheerpJ will automatically try to load the corresponding JAR.JS file for each JAR in the classpath, so if you deploy the JAR.JS file in the same directory as the JAR it's going to be automatically used.
 
+**Windows users:** You will need to have python3 installed on the system. Python provides a launcher called ```py``` that will automatically detect and use the right version of python for a given script. To use ```cheerpjfy.py``` on Windows you need to prefix all the commands with ```py```, for example:
+
+```
+py ~/cheerpj_preview/cheerpjfy.py application.jar
+```
+
 # Converting multiple JARs to JAR.JS's files
 
 If your JAR is using code from another JAR, the ```cheerpjfy.py``` command line must be modified as such
