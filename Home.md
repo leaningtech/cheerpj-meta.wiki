@@ -6,7 +6,7 @@ CheerpJ is a Java bytecode to JavaScript compiler, compatible with 100% of Java,
 
 CheerpJ is currently in a private beta stage. If you have not been invited to download the beta yet, don't worry, it will be made available publicly very soon.
 
-In this repository you can find the [documentation](https://github.com/leaningtech/cheerpj-meta/wiki) for CheerpJ, as well as an [issue tracking system](https://github.com/leaningtech/cheerpj-meta/issues) to file your bugs and request features. You can also drop us a line on our [Gitter channel](https://gitter.im/leaningtech/cheerpj).
+This documentation is a work in progress, and will be updated mainly throughout September and October 2017.
 
 Main project link: <http://www.leaningtech.com/cheerpj>
 
