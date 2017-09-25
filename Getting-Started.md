@@ -47,7 +47,7 @@ done
   <head>
     <meta charset="utf-8">
     <title>CheerpJ test</title>
-    <script src="http://cheerpjdeploy.leaningtech.com/loader.js"></script>
+    <script src="https://cheerpjdeploy.leaningtech.com/loader.js"></script>
   </head>
   <body>
   </body>
