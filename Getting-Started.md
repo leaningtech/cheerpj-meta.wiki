@@ -70,4 +70,4 @@ Applets can be run by Chrome users using the [CheerpJ Applet Runner](https://chr
 <script src="https://cjrtnc.leaningtech.com/loader.js"></script>
 ```
 
-This should be enough to get the applet to run, but to achieve higher performance we recommend pre-compiling the JAR or JARs files to JAR.JS's files as described above. The pre-compiled JAR.JS's files should be deployed alongside (i.e. in the same directory) the original JAR files.
+This should be enough to get the applet to run, but to achieve higher performance we recommend pre-compiling the JAR files to JAR.JS files as described above. The pre-compiled JAR.JS's files should be deployed alongside (i.e. in the same directory) the original JAR files.
