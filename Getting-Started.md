@@ -61,3 +61,13 @@ done
 This page will initialize the CheerpJ system, create a graphical environment to contain all Java windows and then execute the ```main``` method of ```AppClass```. The second parameter of cheerpjRunMain is a ```:``` separated list of JARs where application classes can be found (the classpath). The ```/app/``` is a virtual file system mount point that reference the root of the web server this page is loaded from.
 
 With this basic setup CheerpJ can already run code by compiling it on the fly with the ```cheerpj.js``` compiler. You can generate much faster code ahead of time by using the ```cheerpjfy.py``` tool.
+
+# Converting an applet
+
+Applets can be run by Chrome users using the CheerpJ Applet Runner chrome extension. To support all users by default you can add the following tag to your page
+
+```
+<script src="https://cjrtnc.leaningtech.com/loader.js"></script>
+```
+
+This should be enough to get the applet to run, but to achieve higher performance we recommend pre-compiling the JAR or JARs files to JAR.JS's files as described above. The pre-compiled JAR.JS's files should be deployed alongside (i.e. in the same directory) the original JAR files.
