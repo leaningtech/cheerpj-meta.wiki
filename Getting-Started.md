@@ -64,7 +64,7 @@ With this basic setup CheerpJ can already run code by compiling it on the fly wi
 
 # Converting an applet
 
-Applets can be run by Chrome users using the CheerpJ Applet Runner chrome extension. To support all users by default you can add the following tag to your page
+Applets can be run by Chrome users using the [CheerpJ Applet Runner](https://chrome.google.com/webstore/detail/cheerpj-applet-runner-bet/bbmolahhldcbngedljfadjlognfaaein) chrome extension. To support all users by default you can add the following tag to your page
 
 ```
 <script src="https://cjrtnc.leaningtech.com/loader.js"></script>
