@@ -1,20 +1,20 @@
-To begin testing CheerpJ you need to have the ```cheerp_preview.tar.bz2```/```cheerp_preview.zip``` archive already on your system.
+To begin testing CheerpJ you need to have the ```cheerp_linux_preview_XXX.tar.bz2```/```cheerp_win_preview_XXX.zip```/```cheerp_macosx_preview_XXX.tar.bz2``` archive already on your system.
 
-Decompress the cheerpj preview archive anywhere, for example in ```~/cheerpj_preview```
+Decompress the Cheerpj preview archive anywhere, for example in ```~/cheerpj_preview```.
 
 # Converting a single JAR to a JAR.JS file
 
-```cheerpjfy.py``` it's an helper script that automatically handles unpacking, compilation and optimization of  whole JAR files and it's the preferred way of compiling code using CheerpJ.
+```cheerpjfy.py``` is an helper script that automatically takes care of unpacking, compiling and optimising a whole JAR archive. Using ```cheerpjfy.py``` is the recommended way of compiling applications and libraries using CheerpJ.
 
 The basic usage is very simple:
 
 ```
-~/cheerpj_preview/cheerpjfy.py application.jar
+~/cheerpj_preview/cheerpjfy.py my_application_archive.jar
 ```
 
-This command will generate a file called ```application.jar.js```. CheerpJ will automatically try to load the corresponding JAR.JS file for each JAR in the classpath, so if you deploy the JAR.JS file in the same directory as the JAR it's going to be automatically used.
+This command will generate a file called ```my_application_archive.jar.js```, which needs to be deployed in the same folder  of the original .JAR archive, and hosted on a web server. Instructions on how to serve the converted JavaScript on a web page are provided below.
 
-**Windows users:** You will need to have python3 installed on the system. Python provides a launcher called ```py``` that will automatically detect and use the right version of python for a given script. To use ```cheerpjfy.py``` on Windows you need to prefix all the commands with ```py```, for example:
+**Note to Windows users:** You will need to have python3 installed on the system. Python provides a launcher called ```py``` that will automatically detect and use the right version of python for a given script. To use ```cheerpjfy.py``` on Windows you need to prefix all the commands with ```py```, for example:
 
 ```
 py c:\cheerpj_preview\cheerpjfy.py application.jar
@@ -22,13 +22,13 @@ py c:\cheerpj_preview\cheerpjfy.py application.jar
 
 # Converting multiple JARs to JAR.JS's files
 
-If your JAR is using code from another JAR, the ```cheerpjfy.py``` command line must be modified as such
+If your JAR has any dependencies in the form of further JAR archives, the ```cheerpjfy.py``` command line must be modified as follows:
 
 ```
-~/cheerpj_preview/cheerpjfy.py --deps dependency.jar application.jar
+~/cheerpj_preview/cheerpjfy.py --deps my_dependency_archive.jar my_application_archive.jar
 ```
 
-This command will generate ```application.jar.js``` but **not** ```dependency.jar.js```. It should be compiled separately by invoking ```~/cheerpj_preview/cheerpjfy.py dependency.jar```.
+This command will generate ```my_application_archive.jar.js``` but **not** ```my_dependency_archive.jar.js```. Each archive should be compiled separately by invoking ```~/cheerpj_preview/cheerpjfy.py my_dependency_archive.jar```.
 
 It is in general safe to put the target JAR in the ```--deps``` list, although it is not required. If you have an application composed of many JARs you can do something like this:
 
@@ -54,20 +54,25 @@ done
   <script>
       cheerpjInit();
       cheerpjCreateDisplay(800,600);
-      cheerpjRunMain("AppClass", "/app/application.jar:/app/dependency.jar"); 
+      cheerpjRunMain("AppClass", "/app/my_application_archive.jar:/app/my_dependency_archive.jar"); 
   </script>
 </html>
 ```
 This page will initialize the CheerpJ system, create a graphical environment to contain all Java windows and then execute the ```main``` method of ```AppClass```. The second parameter of cheerpjRunMain is a ```:``` separated list of JARs where application classes can be found (the classpath). The ```/app/``` is a virtual file system mount point that reference the root of the web server this page is loaded from.
 
-With this basic setup CheerpJ can already run code by compiling it on the fly with the ```cheerpj.js``` compiler. You can generate much faster code ahead of time by using the ```cheerpjfy.py``` tool.
+You can now serve this web page on a simple http server, such as the http-server utility.
+```
+http-server ~/cheerpj_preview/
+```
 
 # Converting an applet
 
-Applets can be run by Chrome users using the [CheerpJ Applet Runner](https://chrome.google.com/webstore/detail/cheerpj-applet-runner-bet/bbmolahhldcbngedljfadjlognfaaein) chrome extension. To support all users by default you can add the following tag to your page
+Applets can be run by Chrome users using the [CheerpJ Applet Runner](https://chrome.google.com/webstore/detail/cheerpj-applet-runner-bet/bbmolahhldcbngedljfadjlognfaaein) Chrome extension. You can also compile the applet ahead of time using the method described above.
+
+To support all browsers, you can add the following tag to your page:
 
 ```
 <script src="https://cjrtnc.leaningtech.com/loader.js"></script>
 ```
 
-This should be enough to get the applet to run, but to achieve higher performance we recommend pre-compiling the JAR files to JAR.JS files as described above. The pre-compiled JAR.JS's files should be deployed alongside (i.e. in the same directory) the original JAR files.
+This should be sufficient to get the applet to run on any browser, with the pre-compiled JAR.JS's files deployed in the same directory of the the original JAR files.
