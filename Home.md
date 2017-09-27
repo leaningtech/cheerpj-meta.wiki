@@ -30,6 +30,8 @@ Getting Started
 -------
 [Getting Started](Getting-Started)
 
+[Command Line Options](Command-Line-Options)
+
 Bugs and Questions
 -------
  
