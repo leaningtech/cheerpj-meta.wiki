@@ -1,17 +1,17 @@
-# CheerpJ - Java to JavaScript compiler (Beta)
-
 <p align="center"><img src="https://github.com/leaningtech/cheerpj-meta/blob/master/media/cheerpj_logo_whitebg.png" width="300"></p>
+
+# CheerpJ - Java to JavaScript compiler (Beta)
+[![Gitter chat](https://badges.gitter.im/leaningtech/cheerpj.svg)](https://badges.gitter.im/leaningtech/cheerpj)
 
 CheerpJ is a Java bytecode to JavaScript compiler, compatible with 100% of Java, which allows to compile any Java SE application, library or Java applet into a JavaScript application.
 
-CheerpJ is currently in a private beta stage. If you have not been invited to download the beta yet, don't worry, it will be made available publicly very soon.
-
 This documentation is a work in progress, and will be updated mainly throughout September and October 2017.
-
 Main project link: <http://www.leaningtech.com/cheerpj>
 
 What is CheerpJ?
 ------
+
+<p align="center"><img src="https://leaningtech.com/cheerpj/images/cheerpj_visual_2.png" width="450"></p>
 
 CheerpJ is constituted of three components:
 1. The CheerpJ AOT compiler, an LLVM-based Java-bytecode to JavaScript compiler. This can be used to convert Java archives (e.g. .jar) or single .class files to JavaScript. The CheerpJ AOT compiler is available for Linux, macOS and Windows.
