@@ -2,6 +2,8 @@
 
 # CheerpJ - Java to JavaScript compiler (Beta)
 [![Gitter chat](https://badges.gitter.im/leaningtech/cheerpj.svg)](https://badges.gitter.im/leaningtech/cheerpj)
+[![GitHub Issues](https://img.shields.io/github/issues/leaningtech/cheerpj-meta.svg)](https://github.com/leaningtech/cheerpj-meta/issues)
+[![Live Demos](https://img.shields.io/badge/demo-online-green.svg)](https://leaningtech.com/cheerpj/demos/)
 
 CheerpJ is a Java bytecode to JavaScript compiler, compatible with 100% of Java, which allows to compile any Java SE application, library or Java applet into a JavaScript application.
 
@@ -39,3 +41,8 @@ Bugs and Questions
 -------
  
 CheerpJ is currently in a private beta stage, and we welcome any feedback and bug report on it through our Issue Tracking.
+
+You can also get in touch via our [mailing list][mail] or via the IRC channel
+\#plasma-umass on Freenode.
+
+[mail]: https://groups.google.com/forum/#!forum/cheerpj-developers
