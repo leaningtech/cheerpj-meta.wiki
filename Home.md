@@ -28,6 +28,9 @@ What is unique about CheerpJ?
 
 Getting Started
 -------
+You can download CheerpJ beta for Linux, Windows and macOS at this address:
+(https://leaningtech.com/cheerpj/download/noncommercial/)
+
 [Getting Started](Getting-Started)
 
 [Command Line Options](Command-Line-Options)
