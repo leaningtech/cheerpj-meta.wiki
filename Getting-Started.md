@@ -69,10 +69,11 @@ http-server ~/cheerpj_preview/
 
 Applets can be run by Chrome users using the [CheerpJ Applet Runner](https://chrome.google.com/webstore/detail/cheerpj-applet-runner-bet/bbmolahhldcbngedljfadjlognfaaein) Chrome extension. You can also compile the applet ahead of time using the method described above.
 
-To support all browsers, you can add the following tag to your page:
+To support all browsers, you can add the following tags to your page:
 
 ```
 <script src="https://cjrtnc.leaningtech.com/loader.js"></script>
+<script>cheerpjInit();</script>
 ```
 
-This should be sufficient to get the applet to run on any browser, with the pre-compiled JAR.JS's files deployed in the same directory of the the original JAR files.
+This should be sufficient to get the applet to run on any browser, with the pre-compiled JAR.JS's files deployed in the same directory of the the original JAR files. The ```cheerpjInit();``` call can be also done as part of page initialization, potentially even only if native Java is not detected.
