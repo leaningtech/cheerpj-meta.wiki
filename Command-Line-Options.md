@@ -12,7 +12,7 @@ Shows all the command line options
 
 ### --deps=DEPSPATHS
 
-List of ```:``` separated JARs that this JAR depends on
+List of ```:``` separated JARs that this JAR depends on. Please note that all the listed JAR paths should be either relative to the target JAR or absolute.
 
 ###   --pack-jar=PACKJAR
 
