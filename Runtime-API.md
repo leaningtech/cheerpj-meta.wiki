@@ -32,7 +32,7 @@ At this time only the ```status``` option is available; it accepts the following
 
 # cheerpjCreateDisplay
 
-This method will create the HTML element that will contain all Java windows.
+This method will create the HTML element that will contain all Java windows. It is only required to run graphical applications.
 
 ```cheerpjCreateDisplay(width, height, /*optional*/parent)```
 
