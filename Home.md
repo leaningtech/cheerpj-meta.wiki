@@ -5,9 +5,12 @@
 [![GitHub Issues](https://img.shields.io/github/issues/leaningtech/cheerpj-meta.svg)](https://github.com/leaningtech/cheerpj-meta/issues)
 [![Live Demos](https://img.shields.io/badge/demo-online-green.svg)](https://leaningtech.com/cheerpj/demos/)
 
-CheerpJ is a Java bytecode to JavaScript compiler, compatible with 100% of Java, which allows to compile any Java SE application, library or Java applet into a JavaScript application.
+CheerpJ is a Java bytecode to JavaScript compiler, compatible with 100% of Java, which allows to compile any Java SE application, library or Java applet into a JavaScript application. This documentation is a work in progress, and will be updated mainly throughout September-December 2017.
 
-This documentation is a work in progress, and will be updated mainly throughout September and October 2017.
+Download latest version: [![Latest version](https://img.shields.io/badge/cheerpj-beta3-brightgreen.svg)](https://leaningtech.com/cheerpj/download/noncommercial/)  [![Latest version changelog](https://img.shields.io/badge/beta3-changelog-brightgreen.svg)](Changelog)
+
+Main documentation link: <https://github.com/leaningtech/cheerpj-meta/wiki>
+
 Main project link: <http://www.leaningtech.com/cheerpj>
 
 What is CheerpJ?
@@ -40,7 +43,7 @@ To get started with CheerpJ, please refer to the following pages:
 Bugs and Questions
 -------
  
-CheerpJ is currently in a public beta stage, and we welcome any feedback and bug report on it through our Issue Tracking.
+CheerpJ is currently in a public beta stage, and we welcome any feedback and bug report on it through our [Issue Tracking](https://github.com/leaningtech/cheerpj-meta/issues).
 
 You can also get in touch via our [mailing list][mail].
 
