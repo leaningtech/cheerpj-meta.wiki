@@ -42,7 +42,13 @@ For each new .jar.js which is loaded the system will call this function. It can 
 
 * ```scriptName```: The name of the JS file being loaded
 * ```directReason```: A CheerpJ uncompressed and mangled symbol. The method that most directly caused the load, this may be of limited usefulness since it will most often be a ```java.lang.ClassLoader``` method. Can be ```(Internal)``` if it could not be detected.
-* ```userReason```: A CheerpJ uncompressed and mangled symbol. The last not-runtime method in the stack before the loading. This should be more useful in understanding the user code that introduce the dependency.
+* ```userReason```: A CheerpJ uncompressed and mangled symbol. The last not-runtime method in the stack before the loading. This should be more useful in understanding the user code that introduce the dependency. Can be ```(Internal)``` if it could not be detected.
+
+Example usage:
+
+```
+cheerpjInit({listener:{jsLoadReason:function(scriptName, directReason, userReason){ ... }}});
+```
 
 # cheerpjCreateDisplay
 
