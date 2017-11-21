@@ -47,7 +47,8 @@ For each new .jar.js which is loaded the system will call this function. It can 
 Example usage:
 
 ```
-cheerpjInit({listener:{jsLoadReason:function(scriptName, directReason, userReason){ ... }}});
+var cheerpjListener = {jsLoadReason:function(scriptName, directReason, userReason){ ... }};
+cheerpjInit({listener:cheerpjListener});
 ```
 
 # cheerpjCreateDisplay
