@@ -1,6 +1,8 @@
-# Basic HTML page integrated with CheerpJ
+CheerpJ exposes a simple API to interact with a Java application converted to JavaScript. This API can be use to initialise CheerpJ, invoke main Java methods, and to enable/disable certain debugging features.
 
-In the example below the main APIs exposed by CheerpJ can be seen, details for each method is available below.
+# Integrating an application converted with CheerpJ in a HTML page
+
+A basic HTML file to load a CheerpJ application will look as follows:
 
 ```html
 <!DOCTYPE html>
@@ -20,13 +22,30 @@ In the example below the main APIs exposed by CheerpJ can be seen, details for e
 </html>
 ```
 
+# Loading the CheerpJ runtime
+
+To load the most recent runtime, use the following link:
+```html
+<script src="https://cjrtnc.leaningtech.com/loader.js"></script>
+```
+
+More in general, you can use this line:
+```html
+<script src="https://cjrtnc.leaningtech.com/version/loader.js"></script>
+```
+where version is the specific runtime version you want to link to.
+
 # cheerpjInit
 
-```cheerpjInit``` should be called somewhere in the page to setup the CheerpJ runtime environment. It accept an optional object argument which can be used to set options. For example: ```cheerpjInit({option:"value"});```
+```cheerpjInit``` must be called once in the page to setup and initialise the CheerpJ runtime environment. ```cheerpjInit``` accepts an optional object argument which can be used to set options. 
 
-At this time only the ```status``` and ```listener``` options are available; see below for details.
+This method is to be invoked as follows: ```cheerpjInit({option:"value"});```
+
+At this time only the ```status``` and ```listener``` options are available.
 
 ## ```status```
+
+This option determines the level of verbosity of CheerpJ in reporting status updates.
 
 * ```"default"```: Enables status reporting during initialization and short-lived "Loading..." messages every time new runtime code is being downloaded.
 * ```"splash"```: Enabled status reporting only during initialization. There will be no feedback after the first window is shown on screen.
@@ -34,15 +53,15 @@ At this time only the ```status``` and ```listener``` options are available; see
 
 ## ```listener```
 
-An object containing callbacks that CheerpJ will use to report various debugging information to the developer. Please note that enabling any listener may have significant performance impact and should not happen in production. Currently only the ```jsLoadReason``` callback is supported.
+An object containing callbacks that CheerpJ will use to report various debugging information to the developer. **Please note that enabling any listener may have significant performance impact and should not be used in production**. Currently only the ```jsLoadReason``` callback is supported.
 
 ### ```jsLoadReason(scriptName, directReason, userReason)```
 
-For each new .jar.js which is loaded the system will call this function. It can be useful to debug why some parts of the runtime are unexpectedly loaded.
+For each new .jar.js to be loaded, CheerpJ will call this function. This can be useful to debug the reason why some parts of the runtime are loaded, if unexpected.
 
 * ```scriptName```: The name of the JS file being loaded
-* ```directReason```: A CheerpJ uncompressed and mangled symbol. The method that most directly caused the load, this may be of limited usefulness since it will most often be a ```java.lang.ClassLoader``` method. Can be ```(Internal)``` if it could not be detected.
-* ```userReason```: A CheerpJ uncompressed and mangled symbol. The last not-runtime method in the stack before the loading. This should be more useful in understanding the user code that introduce the dependency. Can be ```(Internal)``` if it could not be detected.
+* ```directReason```: A CheerpJ uncompressed and mangled symbol. The method that most directly caused the load. This might not be very useful since it will most often be a ```java.lang.ClassLoader``` method. Can be ```(Internal)``` if it could not be detected.
+* ```userReason```: A CheerpJ uncompressed and mangled symbol. The last non-runtime method in the stack before the loading. This should be more useful in understanding the user code that introduces the dependency. Can be ```(Internal)``` if it could not be detected.
 
 Example usage:
 
