@@ -1,3 +1,5 @@
+Using CheerpJ, it is possible to implement Java 'native' methods in JavaScript, similarly to what would be done in regular Java using the Java Native Interface (JNI).
+
 Take the following Java class
 
 ```java
@@ -12,9 +14,11 @@ public class SomeClass {
 }
 ```
 
-Java would search for the implementation of ```someNativeMethod``` using the JNI. In the case of CheerpJ you need to provide an implementation at the JavaScript level. This can be useful to use browser functionalities that are not currently directly exposed at the Java level.
+Java will search for the implementation of ```someNativeMethod``` using the JNI. When compiling this class with CheerpJ, a JavaScript implementation of this method will need to be provided. Implementing native Java methods in JavaScript can be useful to use browser functionalities that are not currently directly exposed at the Java level.
 
-Implementing the native methods is a matter of adding a JS function in the global scope with the correctly mangled signature. Since this is a rather involved process, the ```cheerpjfy.py``` script provides functionality to simplify the process by using the ```--stub-natives=destinationDir``` command line option.
+Implementing native methods is simply a matter of adding a JavaScript function in the global scope with a correctly mangled signature. 
+
+Since this is a rather involved process, the ```cheerpjfy.py``` script provides functionality to simplify the process by using the ```--stub-natives=destinationDir``` command line option.
 
 Assume the previous class has been compiled and packaged in ```some.jar```, to generate a directory tree for JS native code you can do:
 
@@ -23,9 +27,9 @@ mkdir native/
 cheerpjfy.py --stub-natives=native/ some.jar
 ```
 
-In the ```native``` there will be a tree of directories corresponding to Java packages and for each class that has native methods there will be a ClassName_native.js file with some stub code.
+This will generate a tree of directories under the ```native``` folder, which will replicate the Java package structure. Each class with at least one native method will generate a ```ClassName_native.js``` stub file with ready to be implemented.
 
-When you have implemented the native methods you can packages them together with the compiled code with the following command:
+Once all have been implemented, native methods can be packaged with the compiled code using the following command:
 
 ```
 cheerpjfy.py --natives=native/ some.jar
