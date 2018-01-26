@@ -1,4 +1,4 @@
-CheerpJ exposes a simple API to interact with a Java application converted to JavaScript. This API can be use to initialise CheerpJ, invoke main Java methods, and to enable/disable certain debugging features.
+CheerpJ exposes a simple API to interact with a Java application converted to JavaScript. This API can be use to initialise CheerpJ, invoke Java methods, convert data and to enable/disable certain debugging features.
 
 # Integrating an application converted with CheerpJ in a HTML page
 
