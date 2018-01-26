@@ -97,3 +97,24 @@ Call Java methods from JavaScript:
 /* Equivalent Java code: int returnVal = object.method(argument1, argument2, argument3); */
 var returnVal = cjCall(object, "method", argument1, argument2, argument3);
 ```
+
+# Data conversion
+
+## cjStringJavaToJs(str) / cjStringJsToJava(str)
+
+Convert strings between Java and JavaScript. This operations imply a copy. String parameters passed to ```cheerpjRunMain```, ```cjCall``` and ```cjNew``` are automatically converted so it is not necessary to use this methods in that case.
+
+## cjTypedArrayToJava
+
+Converts a TypedArray to a Java compatible primitive array. This operation implies a copy. Data is converted as follows:
+
+| Typed Array | Java array |
+| ----------- | ---------- |
+| Int8Array   | byte[]     |
+| Uint8Array  | byte[]     |
+| Int16Array  | short[]    |
+| Uint16Array | char[]     |
+| Int32Array  | int[]      |
+| Uint32Array | int[]      |
+| Float32Array| float[]    |
+| Float64Array| double[]   |
