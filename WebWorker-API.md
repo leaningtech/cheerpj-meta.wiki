@@ -4,7 +4,7 @@ We recommend reading the [[Runtime API]] documentation before proceeding on this
 
 # Creating and initializing a CheerpJ worker
 
-The main entry point for CheerpJ workers is the ```CheerpJWorker``` JS interface. It is a normal JS object and it is possible to instantiate multiple times is so you wish.
+The main entry point for CheerpJ workers is the ```CheerpJWorker``` JS interface. It is a normal JS object and it is possible to instantiate it multiple times is so you wish.
 
 ```
 var w = new CheerpJWorker();
