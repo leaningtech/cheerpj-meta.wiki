@@ -86,6 +86,12 @@ Calling Java constructors from JavaScript:
 var object = cjNew("com.my.Java.package.myClass", argument1);
 ```
 
+Call static Java methods from JavaScript:
+```JavaScript
+/* Equivalent Java code: int returnVal = com.my.Java.package.myClass.method(argument1, argument2, argument3); */
+var returnVal = cjCall("com.my.Java.package.myClass", "method", argument1, argument2, argument3);
+```
+
 Call Java methods from JavaScript:
 ```JavaScript
 /* Equivalent Java code: int returnVal = object.method(argument1, argument2, argument3); */
