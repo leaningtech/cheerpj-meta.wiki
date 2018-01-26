@@ -1,0 +1,45 @@
+CheerpJ supports running Java code in the background using WebWorkers. To use this functionality you need to include the ```loader.js``` script as usual. (e.g. ```https://cjrtnc.leaningtech.com/loader.js```). The script exposes the APIs described below. It is allowed, but not necessary, to also use CheerpJ in the main thread at the same time.
+
+We recommend reading the [[Runtime API]] documentation before proceeding on this page.
+
+# Creating and initializing a CheerpJ worker
+
+The main entry point for CheerpJ workers is the ```CheerpJWorker``` JS interface. It is a normal JS object and it is possible to instantiate multiple times is so you wish.
+
+```
+var w = new CheerpJWorker();
+w.cheerpjInit().then(function(e) { console.log("CheerpJWorker is ready"); });
+```
+
+This starts the WebWorker and initializes CheerpJ in that context. All workers needs to be initialized in this way. As a general rule the ```CheerpJWorker``` exposes the same API as CheerpJ in the main thread. You can read details about the main thread API in the [[Runtime API]] page.
+
+# Parameters and return values
+
+WebWorkers do not share any memory with the main threads, and all interactions happen through messages. This imposes limitations on the type of data that can be passed around.
+
+|Data type                                   |Limitations                                 |
+|--------------------------------------------|--------------------------------------------|
+|byte/short/char/int/float/double            |Fully supported in params and return values |
+|byte[]/short[]/char[]/int[]/float[]/double[]|Fully supported in params and return values |
+|JavaScript String / java.lang.String        |Supported in parameters, not return values  |
+|Any Java object                             |Not supported in params or return values    |
+
+Java arrays can either come from another Java method or they can be generated from a JS TypedArray using [cjTypedArrayToJava](https://github.com/leaningtech/cheerpj-meta/wiki/Runtime-API#cjtypedarraytojava).
+
+It is possible to move Java arrays from the main thread and others ```CheerpJWorker```s. Please note that Java arrays are not copied, but _transferred_ across contexts. This increases efficiency, but also means that the data is not available any more from the calling thread. If the data needs it be preserved you need to manually make a copy.
+
+# CheerpJWorker.cheerpjRunMain
+
+Runs a Java main method in the WebWorker context
+
+```
+w.cheerpjRunMain("ClassName", classPath, arg1, arg2).then(...)
+```
+
+# CheerpJWorker.cjCall
+
+Execute a static Java method in the WebWorker contet
+
+```
+w.cjCall("ClassName", "methodName", arg1, arg2).then(...)
+```
