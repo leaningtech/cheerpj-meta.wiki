@@ -40,7 +40,7 @@ w.cheerpjRunMain("ClassName", classPath, arg1, arg2).then(...)
 
 # CheerpJWorker.cjCall
 
-Execute a static Java method in the WebWorker contet
+Executes a static Java method in the WebWorker contet
 
 ```
 w.cjCall("ClassName", "methodName", arg1, arg2).then(...)
