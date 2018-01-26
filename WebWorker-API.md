@@ -4,14 +4,14 @@ We recommend reading the [[Runtime API]] documentation before proceeding on this
 
 # Creating and initializing a CheerpJ worker
 
-The main entry point for CheerpJ workers is the ```CheerpJWorker``` JS interface. It is a normal JS object and it is possible to instantiate it multiple times is so you wish.
+The main entry point for CheerpJ workers is the ```CheerpJWorker``` JS interface. It is a normal JS object and it is possible to instantiate it multiple times.
 
 ```
 var w = new CheerpJWorker();
 w.cheerpjInit().then(function(e) { console.log("CheerpJWorker is ready"); });
 ```
 
-This starts the WebWorker and initializes CheerpJ in that context. All workers needs to be initialized in this way. As a general rule the ```CheerpJWorker``` exposes the same API as CheerpJ in the main thread. You can read details about the main thread API in the [[Runtime API]] page.
+This starts the WebWorker and initializes CheerpJ in that context. All workers need to be initialized in this way. As a general rule the ```CheerpJWorker``` exposes the same API as CheerpJ in the main thread. You can read details about the main thread API in the [[Runtime API]] page.
 
 # Parameters and return values
 
