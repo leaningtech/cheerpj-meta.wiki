@@ -109,6 +109,7 @@ This converts a Java string into a JavaScript string. This operation implies a c
 
 ```Java
 var javaString = cjStringJStoJava(jsString);
+```
 
 This converts a JavaScript string into a Java string. This operations also implies a copy. String parameters passed to ```cheerpjRunMain```, ```cjCall``` and ```cjNew``` are automatically converted so it is not necessary to use this methods in that case.
 
