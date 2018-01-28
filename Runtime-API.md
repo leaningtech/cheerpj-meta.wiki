@@ -102,7 +102,15 @@ var returnVal = cjCall(object, "method", argument1, argument2, argument3);
 
 ## cjStringJavaToJs(str) / cjStringJsToJava(str)
 
-Convert strings between Java and JavaScript. This operations imply a copy. String parameters passed to ```cheerpjRunMain```, ```cjCall``` and ```cjNew``` are automatically converted so it is not necessary to use this methods in that case.
+```JavaScript
+var jsString = cjStringJavatoJS(javaString);
+```
+This converts a Java string into a JavaScript string. This operation implies a copy. 
+
+```Java
+var javaString = cjStringJStoJava(jsString);
+
+This converts a JavaScript string into a Java string. This operations also implies a copy. String parameters passed to ```cheerpjRunMain```, ```cjCall``` and ```cjNew``` are automatically converted so it is not necessary to use this methods in that case.
 
 ## cjTypedArrayToJava
 
