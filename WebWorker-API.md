@@ -81,3 +81,9 @@ public class WW
         }
 }
 ```
+
+To build the class you need to add ```cheerpj-public.jar``` to the classpath
+
+```
+javac -cp cheerpj_install_dir/cheerpj-public.jar WW.java
+```
