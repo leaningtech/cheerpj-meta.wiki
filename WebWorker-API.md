@@ -2,7 +2,7 @@ CheerpJ supports running Java code in the background using WebWorkers. To use th
 
 We recommend reading the [[Runtime API]] documentation before proceeding on this page.
 
-# Creating and initializing a CheerpJ worker
+## Creating and initializing a CheerpJ worker
 
 The main entry point for CheerpJ workers is the ```CheerpJWorker``` JS interface. It is a normal JS object and it is possible to instantiate it multiple times.
 
@@ -13,7 +13,7 @@ w.cheerpjInit().then(function(e) { console.log("CheerpJWorker is ready"); });
 
 This starts the WebWorker and initializes CheerpJ in that context. All workers need to be initialized in this way. As a general rule the ```CheerpJWorker``` exposes the same API as CheerpJ in the main thread. You can read details about the main thread API in the [[Runtime API]] page.
 
-# Parameters and return values
+## Parameters and return values
 
 WebWorkers do not share any memory with the main threads, and all interactions happen through messages. This imposes limitations on the type of data that can be passed around.
 
@@ -30,7 +30,7 @@ It is possible to move Java arrays from the main thread and others ```CheerpJWor
 
 Java Strings, being Java objects, cannot be passed or returned. But JavaScript strings can be used as parameters and will be converted to Java Strings directly in the WebWorker context.
 
-# CheerpJWorker.cheerpjRunMain
+## CheerpJWorker.cheerpjRunMain
 
 Runs a Java main method in the WebWorker context
 
@@ -38,10 +38,46 @@ Runs a Java main method in the WebWorker context
 w.cheerpjRunMain("ClassName", classPath, arg1, arg2).then(...)
 ```
 
-# CheerpJWorker.cjCall
+## CheerpJWorker.cjCall
 
 Executes a static Java method in the WebWorker contet
 
 ```
 w.cjCall("ClassName", "methodName", arg1, arg2).then(...)
+```
+
+# Java API for Workers
+
+CheerpJ exposes a custom API to access this feature directly from Java code. The API is equivalent in terms of capabilities. This API is blocking, so to actually take advantage of concurrency between the main thread and Web Workers it is necessary to use this API from a Java thread.
+
+```java
+package com.leaningtech.cheerpj;
+
+public class Worker
+{
+        // Initialize the Worker object, this method is blocking
+        public Worker();
+        // Runs the main method of the given class in the Web Worker context, this method is blocking
+        public void runMain(String className, String classPath, Object... arg);
+        // Runs the given static method in the Web Worker context, this method is blocking
+        public Object call(String className, String methodName, Object... arg);
+        // Same as "call", but conveniently return primitives instead of boxed results
+        public int callI(String className, String methodName, Object... arg);
+        public double callD(String className, String methodName, Object... arg);
+}
+```
+
+Example usage:
+
+```java
+import com.leaningtech.cheerpj.Worker;
+
+public class WW
+{
+        public static void main(String[] args)
+        {
+                Worker w = new Worker();
+                w.runMain("Hello", "");
+        }
+}
 ```
