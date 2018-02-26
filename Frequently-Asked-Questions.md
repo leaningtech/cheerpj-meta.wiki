@@ -42,6 +42,14 @@ The combined size of the .jar to be served (pruned of its bytecode) and of the r
 
 Yes, it should. However, this has not been one of our areas of focus so far.
 
+## When I run an application compiled with CheerpJ I see 404 errors in the browser console. What's going on?
+
+CheerpJ provides a FileSystem implementation on top of HTTP. In this context it is absolutely ok for some files to be missing, so 404 are not really an error.
+
+## My application compiled with CheerpJ does not work and I see a cross origin error to a Google service in the console. what's going on?
+
+The cross origin message you see happens as part of our automatic bug reporting system and it is not the real error. Something else is making your application crash, please report a bug here: https://github.com/leaningtech/cheerpj-meta/issues
+
 ## What is the status of CheerpJ?
 
-CheerpJ is currently in a public beta stage. CheerpJ can be freely downloaded and used for non-commercial and technology evaluation purposes. For commercial applications, please get in touch at sales@leaningtech.com. General availability of CheerpJ is expected by the end of 2017.
+CheerpJ is currently in a public beta stage. CheerpJ can be freely downloaded and used for non-commercial and technology evaluation purposes. For commercial applications, please get in touch at sales@leaningtech.com. General availability of CheerpJ is expected early in 2018.
