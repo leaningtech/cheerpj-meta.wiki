@@ -44,9 +44,9 @@ Yes, it should. However, this has not been one of our areas of focus so far.
 
 ## When I run an application compiled with CheerpJ I see 404 errors in the browser console. What's going on?
 
-CheerpJ provides a FileSystem implementation on top of HTTP. In this context it is absolutely ok for some files to be missing, so 404 are not really an error.
+Ignore those errors. CheerpJ provides a FileSystem implementation on top of HTTP. In this context it is absolutely ok for some files to be missing. CheerpJ will correctly interpret 404 errors as a file not found condition.
 
-## My application compiled with CheerpJ does not work and I see a cross origin error to a Google service in the console. what's going on?
+## My application compiled with CheerpJ does not work and I see a cross origin error to a Google service in the console. What's going on?
 
 The cross origin message you see happens as part of our automatic bug reporting system and it is not the real error. Something else is making your application crash, please report a bug here: https://github.com/leaningtech/cheerpj-meta/issues
 
