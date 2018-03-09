@@ -37,4 +37,17 @@ public class DomExample
 
 ## Using Strings
 
-It's important to keep in mind that Java Strings are not JavaScript Strings. To avoid confusion, in CheerpJ the ```JSString``` name is used for the JS version. The static ```Global.JSString``` utility function can be used to create ```JSString```s from Java ```String```s. If a ```JSString``` needs to be used many times it is probably a good idea to cache it.
+It's important to keep in mind that Java Strings are not JavaScript Strings. To avoid confusion, in CheerpJ the ```JSString``` name is used for the JS version. The static ```Global.JSString``` utility function can be used to create ```JSString```s from Java ```String```s. If a ```JSString``` needs to be used many times it could be useful to cache it.
+
+## Building the code
+
+Assuming the example above is contained in ```DomExample.java```, you need to first build the program using the standard ```javac``` compiler, create a JAR and then create the JAR.JS from it using CheerpJ. In both steps the ```cheerpj-dom.jar``` must be explicitly added to the command line as a dependency.
+
+```
+# The CHEERPJ_INSTALL_PATH is assumed to be set to the location where the CheerpJ archive has been installed
+javac -cp $CHEERPJ_INSTALL_PATH/cheerpj-dom.jar DomExample.java
+jar cvf domexample.jar DomExample.class
+$CHEERPJ_INSTALL_PATH/cheerpjfy.py --deps $CHEERPJ_INSTALL_PATH/cheerpj-dom.jar domexample.jar
+```
+
+See the [[Getting Started]] page to see how to run the compiled Java code in an HTML page.
