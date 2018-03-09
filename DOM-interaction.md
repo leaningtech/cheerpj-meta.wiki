@@ -10,6 +10,7 @@ The ```com.leaningtech.client.Global``` is a representation of the global namesp
 import com.leaningtech.client.Document;
 import com.leaningtech.client.Element;
 import com.leaningtech.client.Global;
+import com.leaningtech.client.JSString;
 
 public class DomExample
 {
