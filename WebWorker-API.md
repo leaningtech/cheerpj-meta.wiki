@@ -61,11 +61,14 @@ public class Worker
         public void runMain(String className, String classPath, Object... arg);
         // Runs the given static method in the Web Worker context, this method is blocking
         public Object call(String className, String methodName, Object... arg);
-        // Same as "call", but conveniently return primitives instead of boxed results
+        // Same as "call". These should be used when primitives are expected.
         public int callI(String className, String methodName, Object... arg);
         public double callD(String className, String methodName, Object... arg);
+        public long callL(String className, String methodName, Object... arg);
 }
 ```
+
+The Java version of the API is also extended to support ```long```s in parameters and returned values. Currently they are converted to native JS values when passed to Workers, so their range is limited to +/-2^52.
 
 Example usage:
 
