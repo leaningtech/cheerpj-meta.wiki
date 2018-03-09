@@ -4,7 +4,7 @@ This JAR provides declarations for all of the relevant Java interfaces and class
 
 The ```com.leaningtech.client.Global``` is a representation of the global namespace in the browser context. It only contains static methods and fields
 
-# Basic example
+## Basic example
 
 ```
 import com.leaningtech.client.Document;
@@ -32,5 +32,8 @@ public class DomExample
                 Global.console.log(divContent);
         }
 }
-
 ```
+
+## Using Strings
+
+It's important to keep in mind that Java Strings are not JavaScript Strings. To avoid confusion, in CheerpJ the ```JSString``` name is used for the JS version. The static ```Global.JSString``` utility function can be used to create ```JSString```s from Java ```String```s. If a ```JSString``` needs to be used many times it is probably a good idea to cache it.
