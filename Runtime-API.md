@@ -103,7 +103,7 @@ var returnVal = cjCall(object, "method", argument1, argument2, argument3);
 ## cjStringJavaToJs(str) / cjStringJsToJava(str)
 
 ```JavaScript
-var jsString = cjStringJavatoJS(javaString);
+var jsString = cjStringJavaToJs(javaString);
 ```
 This converts a Java string into a JavaScript string. This operation implies a copy. 
 
