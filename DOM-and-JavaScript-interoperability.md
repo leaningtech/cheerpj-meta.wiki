@@ -6,7 +6,7 @@ The ```com.leaningtech.client.Global``` is a representation of the global namesp
 
 ## Basic example
 
-```
+```java
 import com.leaningtech.client.Document;
 import com.leaningtech.client.Element;
 import com.leaningtech.client.Global;
@@ -43,7 +43,7 @@ It's important to keep in mind that Java Strings are not JavaScript Strings. To 
 
 The ```Global``` class provides a few static methods that can be used to call arbitrary JS functions in the global scope.
 
-```
+```java
 public static Object jsCall(String funcName, Object... arg);
 public static int jsCallI(String funcName, Object... arg);
 public static double jsCallD(String funcName, Object... arg);
