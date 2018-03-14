@@ -78,6 +78,30 @@ This method will create the HTML element that will contain all Java windows. It 
 
 The ```width``` and ```height``` parameter represent the display area size in CSS pixels. It is also possible to specify a parent element if required, if a parent element is not specified the display area will be appended to the page ```body``` element. If a parent is specified it is also possible to pass ```-1``` to both ```width``` and ```height```, in that case the size will correspond to the parent size and it will also change dynamically if the parent is modified by either CSS changes or browser window resize.
 
+# Running applications and JARs
+
+**Warning**: CheerpJ does not support opening the HTML pages directly from disk. If the URL in your browser starts with ```file://```, CheerpJ will not run. You _must_ use a local Web server.
+
+The most common way of starting an application is to use the ```cheerpjRunMain``` API, which lets you execute the static main method of a Java class in the classpath.
+
+```
+cherpjRunMain("fully.qualified.class.name", "/app/my_application_archive.jar:/app/my_dependency_archive.jar", arg1, arg2);
+```
+
+Alternatively, if your JAR is designed to be executed with ```java -jar my_application_archive.jar```, you can use this simpler API.
+
+```
+cheerpjRunJar("/app/my_application_archive.jar", arg1, arg2);
+```
+
+Optionally, if your JAR also need additional dependencies, you can use.
+
+```
+cheerpjRunJarWithClassPath("/app/my_application_archive.jar", "/app/my_dependency_archive.jar", arg1, arg2);
+```
+
+In all cases the arguments should be JavaScript Strings.
+
 # cjCall / cjNew
 
 Calling Java constructors from JavaScript:
