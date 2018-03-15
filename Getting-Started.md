@@ -49,7 +49,7 @@ done
   <head>
     <meta charset="utf-8">
     <title>CheerpJ test</title>
-    <script src="https://cjrtnc.leaningtech.com/loader.js"></script>
+    <script src="https://cjrtnc.leaningtech.com/latest/loader.js"></script>
   </head>
   <body>
   </body>
@@ -74,7 +74,7 @@ Applets can be run by Chrome users using the [CheerpJ Applet Runner](https://chr
 To support all browsers, you can add the following tags to your page:
 
 ```
-<script src="https://cjrtnc.leaningtech.com/loader.js"></script>
+<script src="https://cjrtnc.leaningtech.com/latest/loader.js"></script>
 <script>cheerpjInit();</script>
 ```
 
