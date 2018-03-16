@@ -10,6 +10,10 @@ The script also accept various command line options to customize the JAR.JS comp
 
 Shows all the command line options
 
+### -v
+
+Shows the CheerpJ version and the recommend ```loader.js``` to use in deployment
+
 ### --deps=DEPSPATHS
 
 List of ```:``` separated JARs that this JAR depends on. Please note that all the listed JAR paths should be either relative to the target JAR or absolute.
