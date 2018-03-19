@@ -53,12 +53,14 @@ Let's break down what is going on:
 
 ***NOTE***: The ```/app/``` prefix use in cheerpjRunJar is something that many first time users find confusing. CheerpJ implements a UNIX style virtual filesystem internally, with several _mount points_. For example
 
-*) ```/lt/``` -> CheerpJ cloud runtime
-*) ```/files/``` -> An IndexedDB based, persistent, file storage
-*) ```/app/``` -> An HTTP based filesystem, used to access JARs and data from your local server.
+* ```/lt/``` -> CheerpJ cloud runtime
+* ```/files/``` -> An IndexedDB based, persistent, file storage
+* ```/app/``` -> An HTTP based filesystem, used to access JARs and data from your local server.
 
 The ```/app/``` directory is virtual, it only exists inside of CheerpJ and it's needed to distinguish files from the local server from runtime files and files stored in the browser database. The ```/app/``` directory actually refers to the _root_ of your web server. So, assuming that your web server is available at ```http://127.0.0.1:8080/```, here are some example file mappings:
 
-*) ```/app/TextDemo.jar``` -> ```http://127.0.0.1:8080/TextDemo.jar```
-*) ```/app/subdirectory/data.txt``` -> ```http://127.0.0.1:8080/subdirectory/data.txt```
+* ```/app/TextDemo.jar``` -> ```http://127.0.0.1:8080/TextDemo.jar```
+* ```/app/subdirectory/data.txt``` -> ```http://127.0.0.1:8080/subdirectory/data.txt```
+
+# Run the application in the browser
 
