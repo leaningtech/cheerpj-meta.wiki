@@ -8,13 +8,14 @@ CheerpJ is distributed as an archive for all the platforms, you can unpack the a
 
 # Build or download the JAR file
 
-CheerpJ compiles unmodified JAR files to JavaScript so that they can run in the browser. Java source code is not needed to use CheerpJ. If you are building your own application you should already have its JAR file. For this example we will download a basic Swing example. Download the [TextDemo.jar](https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TextDemoProject/TextDemo.jar) file.
+CheerpJ compiles unmodified JAR files to JavaScript so that they can run in the browser. Java source code is not needed to use CheerpJ. If you are building your own application you should already have its JAR file. For this example we will download a basic Swing example. Download the [TextDemo.jar](https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TextDemoProject/TextDemo.jar) file into a new directory. Below we will assume that this new directory is ```~/cheerpj_tutorial/```
 
 # Build the JAR.JS file
 
 CheerpJ provides a convenient python program to convert whole JARs to JavaScript: ```cheerpjfy.py```. It supports several options for advanced users, but it's basic syntax is very simple. The following command will generate ```TextDemo.jar.js```
 
 ```
+cd ~/cheerpj_tutorial/
 ~/cheerpj_1.0/cheerpjfy.py TextDemo.jar
 ```
 
@@ -22,3 +23,42 @@ CheerpJ provides a convenient python program to convert whole JARs to JavaScript
 **NOTE**: On windows you should prefix the command with the ```py``` launcher to use the correct version of python.
 
 # Create an HTML page
+
+Copy the following HTML code into ```~/cheerpj_tutorial/cheerpj_tutorial.html```
+
+```
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>CheerpJ test</title>
+    <script src="https://cjrtnc.leaningtech.com/1.0/loader.js"></script>
+  </head>
+  <body>
+  </body>
+  <script>
+      cheerpjInit();
+      cheerpjCreateDisplay(800,600);
+      cheerpjRunJar("/app/TextDemo.jar"); 
+  </script>
+</html>
+```
+
+Let's break down what is going on:
+
+* We first include the CheerpJ loader from our cloud runtime. (https://cjrtnc.leaningtech.com/1.0/loader.js). This file is the only script that needs to be loaded to use CheerpJ. CheerpJ will _automatically_ load all other files, including the ```TextDemo.jar.js``` we generated above.
+* We initialize CheerpJ using the ```cheerpjInit()``` API. See [[Runtime API]] for more information.
+* We want to run a graphical application (i.e. a Swing or AWT application), so we need to initialize a _virtual display_ in the page. CheerpJ will render all Java windows into this display.
+* We can now start the JAR file. CheerpJ will _automatically_ download the ```TextDemo.jar.js``` file as soon as the first application class is loaded
+
+***NOTE***: The ```/app/``` prefix use in cheerpjRunJar is something that many first time users find confusing. CheerpJ implements a UNIX style virtual filesystem internally, with several _mount points_. For example
+
+*) ```/lt/``` -> CheerpJ cloud runtime
+*) ```/files/``` -> An IndexedDB based, persistent, file storage
+*) ```/app/``` -> An HTTP based filesystem, used to access JARs and data from your local server.
+
+The ```/app/``` directory is virtual, it only exists inside of CheerpJ and it's needed to distinguish files from the local server from runtime files and files stored in the browser database. The ```/app/``` directory actually refers to the _root_ of your web server. So, assuming that your web server is available at ```http://127.0.0.1:8080/```, here are some example file mappings:
+
+*) ```/app/TextDemo.jar``` -> ```http://127.0.0.1:8080/TextDemo.jar```
+*) ```/app/subdirectory/data.txt``` -> ```http://127.0.0.1:8080/subdirectory/data.txt```
+
