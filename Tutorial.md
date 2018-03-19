@@ -64,3 +64,10 @@ The ```/app/``` directory is virtual, it only exists inside of CheerpJ and it's 
 
 # Run the application in the browser
 
+To test CheerpJ you _must_ use a local Web Server. Opening the ```cheerpj_tutorial.html``` page directly from the disk (for example, by double-clicking on it) is ***not supported***.
+
+***TIP***: There are many different Web servers that you can use, and all of them should work. For a quick test we recommand:
+
+* Python2: ```python2 -m SimpleHTTPServer 8080``` 
+* Python3: ```python3 -m http.server 8080```
+* NPM (http-server): ```http-server -p 8080```
