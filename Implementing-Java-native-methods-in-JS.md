@@ -37,4 +37,4 @@ cheerpjfy.py --natives=native/ some.jar
 
 ## ```CHEERPJ_COMPRESS(x)``` macro
 
-CheerpJ uses a compression scheme to encode mangled signatures. The ```CHEERPJ_COMPRESS(x)``` macro will encode the argument in parenthesis following such scheme. This macro is used automatically by ```cheerpjfy.py --stub-natives=``` command, but can also be used manually.
+CheerpJ uses a compression scheme to encode mangled signatures. The ```CHEERPJ_COMPRESS(x)``` macro will encode the argument in parenthesis following such scheme. This macro is used automatically by the ```cheerpjfy.py --stub-natives=``` command, but can also be used manually.
