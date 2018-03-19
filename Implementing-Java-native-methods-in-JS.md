@@ -14,7 +14,7 @@ public class SomeClass {
 }
 ```
 
-Java will search for the implementation of ```someNativeMethod``` using the JNI. When compiling this class with CheerpJ, a JavaScript implementation of this method will need to be provided. Implementing native Java methods in JavaScript can be useful to use browser functionalities that are not currently directly exposed at the Java level.
+Java will search for the implementation of ```someNativeMethod``` using the JNI. When compiling this class with CheerpJ, a JavaScript implementation of this method will need to be provided. Implementing native Java methods in JavaScript can be useful to use browser functionalities that are not currently exposed at the Java level.
 
 Implementing native methods is simply a matter of adding a JavaScript function in the global scope with a correctly mangled signature. 
 
@@ -34,3 +34,7 @@ Once all have been implemented, native methods can be packaged with the compiled
 ```
 cheerpjfy.py --natives=native/ some.jar
 ```
+
+## ```CHEERPJ_COMPRESS(x)``` macro
+
+CheerpJ uses a compression scheme to encode mangled signatures. The ```CHEERPJ_COMPRESS(x)``` macro will encode the argument in parenthesis following such scheme. This macro is used automatically by ```cheerpjfy.py --stub-natives=``` command, but can also be used manually.
