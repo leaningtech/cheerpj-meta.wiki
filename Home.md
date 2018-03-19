@@ -13,6 +13,8 @@ Main documentation link: <https://github.com/leaningtech/cheerpj-meta/wiki>
 
 Main project link: <http://www.leaningtech.com/cheerpj>
 
+If you are unsure how to start, try our [[Tutorial]]
+
 What is CheerpJ?
 ------
 
@@ -37,8 +39,9 @@ You can download CheerpJ beta for Linux, Windows and macOS at this address:
 https://leaningtech.com/cheerpj/download/noncommercial/
 
 To get started with CheerpJ, please refer to the following pages:
-1. [Getting Started](Getting-Started)
-2. [Command Line Options](Command-Line-Options)
+1. [CheerpJ Tutorial](Tutorial)
+2. [Getting Started](Getting-Started)
+3. [Command Line Options](Command-Line-Options)
 
 Bugs and Questions
 -------
