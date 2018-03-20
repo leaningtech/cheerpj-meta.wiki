@@ -1,6 +1,6 @@
 CheerpJ provides full filesystem support for converted Java applications. 
 
-Read-only and read-Write filesystems are exposed in Java and can be used to read, write and manipulate files as normally when running on a JVM.
+Read only and read/write filesystems are exposed in Java and can be used to read, write and manipulate files as normally when running on a JVM.
 
 # File Systems in CheerpJ
 
