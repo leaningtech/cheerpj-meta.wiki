@@ -1,6 +1,6 @@
-To begin testing CheerpJ you need to have the ```cheerp_linux_preview_XXX.tar.bz2```/```cheerp_win_preview_XXX.zip```/```cheerp_macosx_preview_XXX.tar.bz2``` archive already on your system.
+This page will help you getting started with CheerpJ and converting your first Java application to JavaScript in no time.
 
-Decompress the Cheerpj preview archive anywhere, for example in ```~/cheerpj_preview```.
+To start, make sure to download the latest available version of CheerpJ [here](http://www.leaningtech.com/cheerpj/download/noncommercial/). Decompress the Cheerpj preview archive anywhere, for example in ```~/cheerpj_preview```.
 
 # Converting a single JAR to a JAR.JS file
 
