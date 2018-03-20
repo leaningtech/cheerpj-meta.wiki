@@ -20,8 +20,8 @@ The /app/ directory is virtual, and only exists inside of CheerpJ. It is require
 
 The /app/ directory refers to the root of your web server. So, assuming that your web server is available at http://127.0.0.1:8080/, here are some example file mappings:
 
-/app/example.jar -> http://127.0.0.1:8080/example.jar
-/app/subdirectory/example.txt -> http://127.0.0.1:8080/subdirectory/example.txt
+* /app/example.jar → http://127.0.0.1:8080/example.jar
+* /app/subdirectory/example.txt → http://127.0.0.1:8080/subdirectory/example.txt
 
 # /files/ mount point
 The /files/ mount point corresponds to a virtual read-write, IndexedDB-based filesystem. /files/ is used to store persistent data on the browser client.
