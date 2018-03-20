@@ -1,3 +1,21 @@
+Version 1.0 - Mar 20th, 2018:
+
+        * Full rework of filesystem support
+        * Support Drag-and-Drop
+        * Support Java clipboard
+        * Support multi-window applets
+        * Support WebWorkers
+        * Support printing on Edge
+        * Support JPEG writing
+        * Improved input handling
+        * Improved applet support
+        * Improved AWT support
+        * Improved JNLP support
+        * Improved HTTP support
+        * Improved reflection support
+        * Improved audio support
+        * Reduced runtime size
+
 Version Beta 3 - Nov 11th, 2017:
 
 	* Improved printing support with browser native printing
