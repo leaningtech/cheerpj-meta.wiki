@@ -9,9 +9,9 @@ CheerpJ implements two main filesystm concepts:
 2. A read/write, IndexedDB-based, persistent filesystem
 
 CheerpJ filesystems are implemented as UNIX-style virtual filesystems with multiple mount points. Three default mount points are defined as follows:
-1. /app/ -> An HTTP-based read-only filesystem, used to access JARs and data from your local server.
-2. /files/ -> An IndexedDB-based, persistent read-write file system
-3. /lt/ -> Another HTTP-based read-only filesystem, pointing to the CheerpJ runtime
+1. /app/ → An HTTP-based read-only filesystem, used to access JARs and data from your local server.
+2. /files/ → An IndexedDB-based, persistent read-write file system
+3. /lt/ → Another HTTP-based read-only filesystem, pointing to the CheerpJ runtime
 
 # /app/ mount point
 The /app/ mount point corresponds to a virtual read-only, HTTP-based filesystem. /app/ is used to access JAR files and data from your local server.
