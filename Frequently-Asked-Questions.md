@@ -2,21 +2,11 @@
 
 ## What is CheerpJ?
 
-CheerpJ is a solution for enabling the development of client-side Web applications starting from existing, unmodified Java applications. CheerpJ consists of an ahead-of-time compiler from Java bytecode to JavaScript, of a full Java runtime environment in JavaScript, and of a on-the-fly compiler for dynamic class generation, to be deployed alongside the application.
+CheerpJ is a solution for converting unmodified Java client applications into browser-based HTML5/JavaScript web applications. CheerpJ consists of an ahead-of-time compiler from Java bytecode to JavaScript, of a full Java runtime environment in JavaScript, and of a on-the-fly compiler for dynamic class generation, to be deployed alongside the application.
 
 ## What does the CheerpJ compiler do?
 
-The CheerpJ compiler, based on LLVM/Clang, as well as on parts of Cheerp, converts Java bytecode into JavaScript, without requiring the Java source. CheerpJ can be invoked on whole Java archives (.jar) or on single .class files, and generates a .jar.js (or .js) output.
-
-## How does CheerpJ support reflection?
-
-In order to support reflection, CheerpJ, similarly to a JVM, utilizes the metadata available in the original .jar file. A converted application, to be deployed on a web server, comprises both the converted .jar.js JavaScript files and the .jar archives. After having converted a .jar archive, it is possible to remove all the bytecode from them prior to deployment, in order to minimize download time (we provide a simple tool to do so). The combined size of the pruned .jar archive and the output JavaScript, after compression, is comparable to the original .jar. 
-
-Optionally, .jar archives can be split into multiple segments (size to be defined at compile time) before being deployed. The application will only load the required segments at run time, thus further reducing download time.
-
-## How does CheerpJ support dynamic class generation?
-
-One component of CheerpJ is the CheerpJ on-the-fly compiler (cheerpJ.js), a minimalistic Java-bytecode-to-JavaScript compiler written in C++ and compiled to JavaScript. CheerpJ.js needs to be distributed alongside any converted Java application that makes use of dynamic constructs such as proxy classes, which get compiled on the fly at run time directly on the browser.
+The CheerpJ compiler, based on LLVM/Clang, as well as on parts of [Cheerp](https://github.com/leaningtech/cheerp-meta), converts Java bytecode into JavaScript, without requiring the Java source. CheerpJ can be invoked on whole Java archives (.jar) or on single .class files, and generates a .jar.js (or .js) output.
 
 ## What parts of the Java SE runtime are supported?
 
@@ -33,6 +23,16 @@ Yes. Java methods can be exposed to JavaScript with an asynchronous interface. A
 ## Can I call JavaScript libraries or web APIs from Java?
 
 Yes, CheerpJ allows you to interoperate with any JavaScript or browser API.
+
+## How does CheerpJ support reflection?
+
+In order to support reflection, CheerpJ, similarly to a JVM, utilizes the metadata available in the original .jar file. A converted application, to be deployed on a web server, comprises both the converted .jar.js JavaScript files and the .jar archives. After having converted a .jar archive, it is possible to remove all the bytecode from them prior to deployment, in order to minimize download time (we provide a simple tool to do so). The combined size of the pruned .jar archive and the output JavaScript, after compression, is comparable to the original .jar. 
+
+Optionally, .jar archives can be split into multiple segments (size to be defined at compile time) before being deployed. The application will only load the required segments at run time, thus further reducing download time.
+
+## How does CheerpJ support dynamic class generation?
+
+One component of CheerpJ is the CheerpJ on-the-fly compiler (cheerpJ.js), a minimalistic Java-bytecode-to-JavaScript compiler written in C++ and compiled to JavaScript. CheerpJ.js needs to be distributed alongside any converted Java application that makes use of dynamic constructs such as proxy classes, which get compiled on the fly at run time directly on the browser.
 
 ## What is the size of the output of CheerpJ
 
@@ -60,4 +60,4 @@ The cross origin message you see happens as part of our automatic bug reporting 
 
 ## What is the status of CheerpJ?
 
-CheerpJ is currently in a public beta stage. CheerpJ can be freely downloaded and used for non-commercial and technology evaluation purposes. For commercial applications, please get in touch at sales@leaningtech.com. General availability of CheerpJ is expected early in 2018.
+CheerpJ 1.0, the first stable release of CheerpJ, was released on March 22, 2018, as the first stable version of the software. CheerpJ is actively developed by [Leaning Technologies Ltd](https://www.leaningtechnologies.com), a British-Dutch company focused on compile-to-JavaScript and compile-to-WebAssembly solutions.
