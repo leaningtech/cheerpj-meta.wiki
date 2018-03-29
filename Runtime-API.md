@@ -41,7 +41,7 @@ where version is the specific runtime version you want to link to.
 
 This method is to be invoked as follows: ```cheerpjInit({option:"value"});```
 
-At this time only the ```status``` and ```listener``` options are available.
+At this time only the ```status```, ```listener``` and ```logCanvasUpdates``` options are available.
 
 ## ```status```
 
@@ -68,6 +68,14 @@ Example usage:
 ```
 var cheerpjListener = {jsLoadReason:function(scriptName, directReason, userReason){ ... }};
 cheerpjInit({listener:cheerpjListener});
+```
+
+## ```logCanvasUpdates```
+
+When true enables logs on the console about the display areas which are being updated. Useful to debug overdrawing. Example:
+
+```
+cheerpjInit({logCanvasUpdates:true});
 ```
 
 # cheerpjCreateDisplay
