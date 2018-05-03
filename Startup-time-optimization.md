@@ -6,7 +6,7 @@ Traditionally, users had to have Java preinstalled on their computer in order to
 
 The CheerpJ runtime is highly optimised to minimise the total download size of an 'average' application, totalling 10-20MB of data for a typical download (as a point of comparison, the approximate size of the Java runtime installer is over 60MB). All downloaded components of CheerpJ are cached by the browser, which reduces the download time in subsequent executions of a same application.
 
-This page provides a list of recommendations toi reduce the one-time download size, and the resulting application first startup time.
+This page provides a list of recommendations to reduce the one-time download size, and the resulting application first startup time.
 
 # Enable compression of JavaScript files on your application server
 
