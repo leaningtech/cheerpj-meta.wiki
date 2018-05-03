@@ -72,11 +72,25 @@ cheerpjInit({listener:cheerpjListener});
 
 ## ```logCanvasUpdates```
 
-When true enables logs on the console about the display areas which are being updated. Useful to debug overdrawing. Example:
+When true enables logs on the console about the display areas which are being updated. Useful to debug overdrawing.
+
+Example:
 
 ```
 cheerpjInit({logCanvasUpdates:true});
 ```
+
+## ```preloadResources```<a name="preloadResources"></a>
+
+Using ```preloadResources``` you can provide to CheerpJ a list of runtime files which are known to be needed for this specific application. The list should be given as a JavaScript array of strings.
+
+Example:
+
+```
+cheerpjInit({preloadResources:["/lts/file1","/lt/file2"});
+```
+
+See also [cjGetRuntimeResources](#cjGetRuntimeResources)
 
 # cheerpjCreateDisplay
 
@@ -159,3 +173,9 @@ Converts a TypedArray to a Java compatible primitive array. This operation impli
 | Uint32Array | int[]      |
 | Float32Array| float[]    |
 | Float64Array| double[]   |
+
+# Preloading APIs
+
+## cjGetRuntimeResources<a name="cjGetRuntimeResources"></a>
+
+Returns a JavaScript string representing the data that should be passed to [preloadResources](#preloadResources). It is a list of files that have been loaded from the runtime up to the time this function is called.
