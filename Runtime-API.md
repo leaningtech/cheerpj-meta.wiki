@@ -72,7 +72,7 @@ cheerpjInit({listener:cheerpjListener});
 
 ## ```logCanvasUpdates```
 
-When true enables logs on the console about the display areas which are being updated. Useful to debug overdrawing.
+When set to ```true```, it enables logs on the console about the display areas which are being updated. Useful to debug overdrawing.
 
 Example:
 
@@ -82,7 +82,7 @@ cheerpjInit({logCanvasUpdates:true});
 
 ## ```preloadResources```<a name="preloadResources"></a>
 
-Using ```preloadResources``` you can provide to CheerpJ a list of runtime files which are known to be needed for this specific application. The list should be given as a JavaScript array of strings.
+By using ```preloadResources```, you can provide CheerpJ with a list of runtime files which you know in advance will be  required for the specific application. The list should be given as a JavaScript array of strings.
 
 Example:
 
@@ -90,7 +90,7 @@ Example:
 cheerpjInit({preloadResources:["/lts/file1","/lt/file2"]});
 ```
 
-See also [cjGetRuntimeResources](#cjGetRuntimeResources)
+See also [cjGetRuntimeResources](#cjGetRuntimeResources).
 
 # cheerpjCreateDisplay
 
