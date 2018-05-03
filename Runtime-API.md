@@ -87,7 +87,7 @@ Using ```preloadResources``` you can provide to CheerpJ a list of runtime files 
 Example:
 
 ```
-cheerpjInit({preloadResources:["/lts/file1","/lt/file2"});
+cheerpjInit({preloadResources:["/lts/file1","/lt/file2"]});
 ```
 
 See also [cjGetRuntimeResources](#cjGetRuntimeResources)
