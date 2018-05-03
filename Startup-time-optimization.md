@@ -1,14 +1,18 @@
+This page is a collection of different steps to reduce the startup time of a Java application converted with CheerpJ. 
+
 # Overview
 
-Traditionally, users had to have Java already installed on their computer to run Java applications and applets. CheerpJ makes it possible to convert Java applications and applet to HTML5 and JavaScript, which can then run on any browser without installing any additional program on the computer.
+Traditionally, users had to have Java preinstalled on their computer in order to run Java applications and applets. CheerpJ converts Java to HTML5/JavaScript, allowing to run applications and applets on browser without users having to install any additional dependency on their computer.
 
-This also means, though, that CheerpJ needs to dynamically download runtime components which would have been otherwise already on the computer. CheerpJ is already highly optimized and only downloads the components which are actually used. Normally, the very first time a user loads any CheerpJ based application around 10-20MB of data are downloaded from our Cloud Runtime. Subsequent visits do not need to download as much as all the data is cached, the same applies for visiting any other CheerpJ based application as the data is also shared. As a point of comparison, keep in mind that downloading the binary Java installer requires 60+MB.
+Similarly to their JVM counterparts, applications converted to JavaScript with CheerpJ require runtime components to be loaded during execution. In CheerpJ, runtime components are JavaScript modules that are loaded on demand, only if required. The CheerpJ runtime is highly optimised to minimise the total download size of an 'average' application, totalling 10-20MB of data for a typical download (as a point of comparison, the approximate size of the Java runtime installer is over 60MB). All downloaded components of CheerpJ are cached by the browser, which reduces the download time in subsequent executions of a same application.
 
-This initial download may take some time on computers with a slower connection and the user may perceive this as the application being "slow", even if all the time is actually spend downloading. This page provides recommendation to reduce download time and improve the user experience.
+This page provides a list of recommendations toi reduce the one-time download size, and the resulting application first startup time.
 
-# Enable compression for JS file on your application server
+# Enable compression of JavaScript files on your application server
 
-In our experience it is not uncommon to see that most of the loading time is spent downloading the main ```jar.js``` file for the application (i.e. not from the runtime). It is critical that the Web server on which your application is deployed has gzip compression enabled for JS file. We already enable gzip (or better) compression on our Cloud Runtime.
+In our experience it is not uncommon to see that most of the loading time is spent downloading the main ```jar.js``` file for the application (i.e. not from the runtime). It is critical that the Web server on which your application is deployed has gzip compression enabled for JavaScript file. 
+
+If you are using the CheerpJ cloud runtime (most likely you will be doing this), you don't need to do anything, as gzip (or better) compression is already enabled on our servers.
 
 # Reduce the size of the JAR file
 
