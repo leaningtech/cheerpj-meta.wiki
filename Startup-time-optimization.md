@@ -10,11 +10,9 @@ This page provides a list of recommendations to reduce the one-time download siz
 
 # Enable compression of JavaScript files on your application server
 
-In our experience it is not uncommon to see that most of the loading time is spent downloading the main ```jar.js``` file for the application (i.e. not from the runtime). It is critical that the Web server on which your application is deployed has gzip compression enabled for JavaScript file. 
+In our experience it is not uncommon to see that most of the loading time is spent downloading the main ```jar.js``` file for the application (i.e. not from the runtime). **It is critical that the Web server on which your application is deployed has gzip compression enabled for the application's JavaScript files**. 
 
-If you are using the CheerpJ cloud runtime (most likely you will be doing this), you don't need to do anything, as gzip (or better) compression is already enabled on our servers.
-
-For an example configuration of ngin
+If you are self-hosting the CheerpJ runtime (most likely you will not), please make sure to enable compression on these components as well. The CheerpJ cloud runtime is already provided compressed. 
 
 # Reduce the size of the JAR file
 
