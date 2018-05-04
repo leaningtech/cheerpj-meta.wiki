@@ -92,6 +92,16 @@ cheerpjInit({preloadResources:["/lts/file1","/lt/file2"]});
 
 See also [cjGetRuntimeResources](#cjGetRuntimeResources).
 
+## ```disableErrorReporting```
+
+CheerpJ has an automated bug reporting system when an error is detected. Settning this option to ```true``` disables this system.
+
+Example:
+
+```
+cheerpjInit({disableErrorReporting:true});
+```
+
 # cheerpjCreateDisplay
 
 This method will create the HTML element that will contain all Java windows. It is only required to run graphical applications.
