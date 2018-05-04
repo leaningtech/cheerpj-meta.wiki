@@ -94,7 +94,7 @@ See also [cjGetRuntimeResources](#cjGetRuntimeResources).
 
 ## ```disableErrorReporting```
 
-CheerpJ has an automated bug reporting system when an error is detected. Settning this option to ```true``` disables this system.
+CheerpJ automatically reports errors at runtime. Setting this option to ```true``` disables this system.
 
 Example:
 
