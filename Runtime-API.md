@@ -136,6 +136,8 @@ In all cases the arguments should be JavaScript Strings.
 
 # cjCall / cjNew
 
+These functions make it possible to conveniently call Java code from JS. Java code is always run asynchronously, so the returned values are ```Promise```s. See below for details.
+
 Calling Java constructors from JavaScript:
 ```JavaScript
 /* Equivalent Java code: myClass object = com.my.Java.package.myClass(argument1)  */
@@ -153,6 +155,8 @@ Call Java methods from JavaScript:
 /* Equivalent Java code: int returnVal = object.method(argument1, argument2, argument3); */
 var returnVal = cjCall(object, "method", argument1, argument2, argument3);
 ```
+
+Both ```cjNew``` and ```cjCall``` return standard JavaScript ```Promise```s. They can be transparently used in other calls to ```cjNew/cjCall``` or you can use ```.then(...)``` and ```.catch(...)``` to access the resulting value and handle errors. It is also possible to use ```async/await``` (either natively or through a JS transpiler) to write sync-like code using ```cjNew/cjCall``` as async primitives.
 
 # Data conversion
 
