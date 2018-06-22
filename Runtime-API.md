@@ -158,6 +158,45 @@ var returnVal = cjCall(object, "method", argument1, argument2, argument3);
 
 Both ```cjNew``` and ```cjCall``` return standard JavaScript ```Promise```s. They can be transparently used in other calls to ```cjNew/cjCall``` or you can use ```.then(...)``` and ```.catch(...)``` to access the resulting value and handle errors. It is also possible to use ```async/await``` (either natively or through a JS transpiler) to write sync-like code using ```cjNew/cjCall``` as async primitives.
 
+## cjResolveCall / cjResolveNew
+
+Using ```cjCall/cjNew``` is convenient, but under the hood Java reflection APIs are used, which may have a significant performance impact if used heavily. If you plan to use ```cjCall/cjNew``` many times it is convenient to go through reflection APIs only once by using the ```cjResolveCall/cjResolveNew``` API.
+
+Examples:
+
+```
+var promise1 = cjResolveCall("com.something.ClassName", "methodName", ["java.lang.String", "int", "double"]);
+var promise2 = cjResolveNew("com.something.ClassName", ["java.lang.String", "int", "double"]);
+```
+
+```cjResolveCall``` supports both instance and static methods of classes. The third parameter (for both APIs) is an array of Java types and it is only required if the methodName is not unique in the class (i.e. it is overloaded). The third parameter can be omitted (be null) if the method name (or constructor) is unique. For example:
+
+```
+var promise = cjResolveCall("com.something.ClassName", "uniqueMethodName", null);
+```
+
+```cjResolveCall/cjResolveNew``` are async, like most of CheerpJ's APIs. To get the actual result you can either use .then() or the async/await functionality of JS. For example:
+
+```
+var resolvedMethod = await cjResolveCall("com.something.ClassName", "uniqueMethodName", null);
+cjResolveCall("com.something.ClassName", "uniqueMethodName", null).then(function(resolvedMethod) { ... });
+```
+
+The returned value is an opaque handle to the desired method (or constructor), which can now be called an arbitrary number of times without going through Java reflection.
+
+```
+cjCall(resolvedMethod, arg1, arg2, arg3);
+cjNew(resolvedConstructor, arg1, arg2, arg3);
+```
+
+Alternatively resolvedMethod can also be used _directly as a function_, for example:
+
+```
+resolvedMethod(arg1, arg2, arg3);
+```
+
+Please note that this convenient form can unfortunately only be used on the main thread, not on Workers. For more information see [WebWorker API]
+
 # Data conversion
 
 ## cjStringJavaToJs(str) / cjStringJsToJava(str)
