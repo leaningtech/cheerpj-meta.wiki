@@ -48,6 +48,14 @@ Executes a static Java method in the WebWorker contet
 w.cjCall("ClassName", "methodName", arg1, arg2).then(...)
 ```
 
+## CheerpJWorjer.cjResolveCall
+
+Uses Java reflection to resolve the method and returns an opaque handle to it. This handle can then be used multiple times without using Java reflection again.
+
+```
+w.cjResolveCall("ClassName", "methodName", /*Or array of parameter types if methodName is not unique*/null).then(function(resolvedMethod) { w.cjCall(resolvedMethod, arg1, arg2); ... });
+```
+
 # Java API for Workers
 
 CheerpJ exposes a custom API to access this feature directly from Java code. The API is equivalent in terms of capabilities. This API is blocking, so to actually take advantage of concurrency between the main thread and Web Workers it is necessary to use this API from a Java thread.
@@ -67,6 +75,13 @@ public class Worker
         public int callI(String className, String methodName, Object... arg);
         public double callD(String className, String methodName, Object... arg);
         public long callL(String className, String methodName, Object... arg);
+	// Returns an handle to a resolved method, this method is blocking
+	public Object resolveCall(String className, String methodName, String[] types);
+	// Run the given resolved method handle in the Web Worker context, this method is blocking
+	public Object call(Object resolvedFunc, Object... arg);
+	public int callI(Object resolvedFunc, Object... arg);
+	public double callD(Object resolvedFunc, Object... arg);
+	public long callL(Object resolvedFunc, Object... arg);
 }
 ```
 
