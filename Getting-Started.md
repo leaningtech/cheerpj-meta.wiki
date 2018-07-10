@@ -78,4 +78,4 @@ To support all browsers, you can add the following tags to your page:
 <script>cheerpjInit();</script>
 ```
 
-This should be sufficient to get the applet to run on any browser, with the pre-compiled JAR.JS's files deployed in the same directory of the the original JAR files. The ```cheerpjInit();``` call can be also done as part of page initialization, potentially even only if native Java is not detected.
+This should be sufficient to get the applet to run on any browser, with the pre-compiled JAR.JS's files deployed in the same directory of the the original JAR files. The ```cheerpjInit();``` call can be done during page initialization, to avoid potential conflicts with native java we recommend replacing the original HTML tag with ```cheerpj-``` prefixed version. You should use ```<cheerpj-applet>/<cheerpj-object>/<cheerpj-embed>``` depending on the original tag.
