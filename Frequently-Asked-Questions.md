@@ -42,6 +42,10 @@ The combined size of the .jar to be served (pruned of its bytecode) and of the r
 
 Yes, it should. However, this has not been one of our areas of focus so far.
 
+## My Java application needs to get data over the network, but I only get ```SocketException```s
+
+In the browser environment it is not possible to use sockets to connect to arbitrary ports. As a special exception CheerpJ provides a custom HTTP/HTTPS handler (based on XHR) that can be used to get data over HTTP and use REST APIs. To enable this handler please run ```cjCall("java.lang.System", "setProperty", "java.protocol.handler.pkgs", "com.leaningtech.handlers");``` just after the call to ```cheerpJInit```. Please note that when using CheerpJ to run applets the custom handlers are enabled by default.
+
 ## When I run an application compiled with CheerpJ I see 404 errors in the browser console. What's going on?
 
 Ignore those errors. CheerpJ provides a FileSystem implementation on top of HTTP. In this context it is absolutely ok for some files to be missing. CheerpJ will correctly interpret 404 errors as a file not found condition.
