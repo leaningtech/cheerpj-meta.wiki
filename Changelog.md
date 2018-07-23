@@ -1,3 +1,15 @@
+Version 1.1 - Jul 23rd, 2018:
+
+	* Introduced parallel preloading of resources that are known to be needed before starting the application (useful in production);
+	* New, faster API for JavaScript to Java interoperability based on standard promises (allowing async/await)
+	* Exception handling when calling Java from JavaScript
+	* Improved support for reflection
+	* Improved code generation, particularly for low-level graphical routines
+	* Improved HTTP/HTTPs connections
+	* Support for time zones
+	* Improved startup time
+	* Support for custom cursors
+
 Version 1.0 - Mar 20th, 2018:
 
 	* Full rework of filesystem support
