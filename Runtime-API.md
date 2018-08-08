@@ -164,34 +164,34 @@ Using ```cjCall/cjNew``` is convenient, but under the hood Java reflection APIs 
 
 Examples:
 
-```
+```JavaScript
 var promise1 = cjResolveCall("com.something.ClassName", "methodName", ["java.lang.String", "int", "double"]);
 var promise2 = cjResolveNew("com.something.ClassName", ["java.lang.String", "int", "double"]);
 ```
 
 ```cjResolveCall``` supports both instance and static methods of classes. The third parameter (for both APIs) is an array of Java types and it is only required if the methodName is not unique in the class (i.e. it is overloaded). The third parameter can be omitted (be null) if the method name (or constructor) is unique. For example:
 
-```
+```JavaScript
 var promise = cjResolveCall("com.something.ClassName", "uniqueMethodName", null);
 ```
 
 ```cjResolveCall/cjResolveNew``` are async, like most of CheerpJ's APIs. To get the actual result you can either use .then() or the async/await functionality of JS. For example:
 
-```
+```JavaScript
 var resolvedMethod = await cjResolveCall("com.something.ClassName", "uniqueMethodName", null);
 cjResolveCall("com.something.ClassName", "uniqueMethodName", null).then(function(resolvedMethod) { ... });
 ```
 
 The returned value is an opaque handle to the desired method (or constructor), which can now be called an arbitrary number of times without going through Java reflection.
 
-```
+```JavaScript
 cjCall(resolvedMethod, arg1, arg2, arg3);
 cjNew(resolvedConstructor, arg1, arg2, arg3);
 ```
 
 Alternatively resolvedMethod can also be used _directly as a function_, for example:
 
-```
+```JavaScript
 resolvedMethod(arg1, arg2, arg3);
 ```
 
