@@ -38,6 +38,12 @@ One component of CheerpJ is the CheerpJ on-the-fly compiler (cheerpJ.js), a mini
 
 The combined size of the .jar to be served (pruned of its bytecode) and of the resulting JavaScript is similar to that of the original .jar archive. Anecdotally, an overhead of 20% seems to be the average.
 
+## The size of the output is too big! Why doesn't CheerpJ remove "dead code"?
+
+In Java there is no "dead code". Java supports reflection, so all code and classes can be potentially used at runtime. For this reason CheerpJ cannot automatically remove any code.
+
+This said, depending on the application, it is often possible to remove a lot of code using ProGuard, an industry standard open source tool. CheerpJ provides support to automatically generate a ProGuard configuration file to make sure that classes used via reflection are not removed. For more information see: [here](https://github.com/leaningtech/cheerpj-meta/wiki/Startup-time-optimization#use-proguard-to-remove-unused-code)
+
 ## Can JavaScript code produced by Cheerp be plugged into Node.js?
 
 Yes, it should. However, this has not been one of our areas of focus so far.
