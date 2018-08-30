@@ -27,8 +27,8 @@ When initialized with this option CheerpJ will keep track of the classes used at
 1. Build a single ```uber-JAR``` by merging the application and dependencies
 2. Convert the new JAR to JS using ```cheerpjfy.py```
 3. Run the application using CheerpJ with the ```enableProguardTrace:true``` option
-4. Fully test the application, make sure that all possible scenarios are executed so that all needed classes are loaded.
-5. From the browser console call ```cjGetProguardConfiguration()```, a proguard configuration file (```cheerpj.pro```) will be automatically generated and downloaded.
+4. Fully test the application, making sure that all possible scenarios are executed and all needed classes are loaded
+5. From the browser console call ```cjGetProguardConfiguration()```, a proguard configuration file (```cheerpj.pro```) will be automatically generated and downloaded
 6. Run ```proguard``` on the ```uber-JAR``` to generate a smaller JAR with only the needed classes
 7. Convert this new JAR using ```cheerpjfy.py```
 
