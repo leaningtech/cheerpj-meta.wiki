@@ -14,6 +14,24 @@ In our experience it is not uncommon to see that most of the loading time is spe
 
 If you are self-hosting the CheerpJ runtime (most likely you will not), please make sure to enable compression on these components as well. The CheerpJ cloud runtime has compression enabled by default.
 
+# Use ProGuard to remove unused code
+
+ProGuard is an industry standard open-source tool to optimize and obfuscate Java bytecode. ProGuard, by itself, can automatically trace the classes used from the application entry point and automatically remove unused classes, methods and field. This can enable a very significant reduction of download size and startup time, especially with applications using multiple third party libraries.
+
+Since Java allows reflection at runtime, ProGuard may end up removing code which is actually used, causing unexpected errors. To help in this scenario CheerpJ supports a special option:
+
+```cheerpjInit({enableProguardTrace:true})```
+
+When initialized with this option CheerpJ will keep track of the classes used at runtime, including classes which are accessed via reflection. Follow these steps to safely optimize an application using proguard.
+
+1. Build a single ```uber-JAR``` by merging the application and dependencies
+2. Convert the new JAR to JS using ```cheerpjfy.py```
+3. Run the application using CheerpJ with the ```enableProguardTrace:true``` option
+4. Fully test the application, make sure that all possible scenarios are executed so that all needed classes are loaded.
+5. From the browser console call ```cjGetProguardConfiguration()```, a proguard configuration file (```cheerpj.pro```) will be automatically generated and downloaded.
+6. Run ```proguard``` on the ```uber-JAR``` to generate a smaller JAR with only the needed classes
+7. Convert this new JAR using ```cheerpjfy.py```
+
 # Reduce the size of the JAR file
 
 ```cheerpjfy.py``` supports a command line option (```--pack-jar```) to generate a minimised JAR for deployment. 
