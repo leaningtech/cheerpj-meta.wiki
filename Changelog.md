@@ -1,3 +1,15 @@
+Version 1.2 - Sep 6th, 2018:
+
+	* Support Copy / Paste to system clipboard
+	* Support ProGuard config generation
+	* Support window resizing
+	* Support sealed packages
+	* Optimized JNI calls
+	* Improved correctness of mouse events
+	* Improved reflection support
+	* Improved XHR-based HTTP(S) handler
+	* Improved threading cleanup
+
 Version 1.1 - Jul 23rd, 2018:
 
 	* Introduced parallel preloading of resources that are known to be needed before starting the application (useful in production);
