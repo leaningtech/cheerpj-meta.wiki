@@ -122,6 +122,10 @@ Commercial users adopting this integration have so far reported that this change
 
 When this option is set to ```true``` CheerpJ will automatically keep track of the classes actually used at runtime. Moreover, it will also keep track of classes which are accessed by reflection. After the application has been fully tested you can use the ```cjGetProguardConfiguration()``` function from the browser console to download a proguard configuration file (```cheerpj.pro```) that you can directly use with proguard to remove unneeded classes, methods and fields from the application, greatly reducing the download size and startup time.
 
+## ```enableInputMethods```
+
+When this option is set to ```true``` CheerpJ will be able to receive text input from the input method framework of the platform. This is useful to support text input for languages such as Chinese, Japanese and Korean.
+
 # cheerpjCreateDisplay
 
 This method will create the HTML element that will contain all Java windows. It is only required to run graphical applications.
