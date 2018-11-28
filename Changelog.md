@@ -1,3 +1,19 @@
+Version 1.3 - November 28th, 2018:
+
+	* Significantly faster font rendering
+	* Full rework of keyboard event handling
+	* Support unicode output on the console
+	* Support applets in frames and iframes
+	* Support multiple applets on a single page
+	* Improved class loader correctness
+	* Improved XHR-based HTTP(S) handler
+	* Improved AWT rendering
+	* Improved reflection support
+	* Improved serialization support
+	* Improved threading correctness
+	* Improved focus support
+	* Improved mouse wheel support
+
 Version 1.2 - Sep 6th, 2018:
 
 	* Support Copy / Paste to system clipboard
