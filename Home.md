@@ -7,7 +7,7 @@
 
 CheerpJ is a Java bytecode to JavaScript compiler, compatible with 100% of Java, which allows to compile any Java SE application, library or Java applet into a JavaScript application. 
 
-Download latest version: [![Latest version](https://github.com/leaningtech/cheerpj-meta/blob/master/media/cheerpj-1.2-brightgreen.svg)](https://leaningtech.com/cheerpj/download/noncommercial/)  [![Latest version changelog](https://github.com/leaningtech/cheerpj-meta/blob/master/media/1.2-changelog-brightgreen.svg)](Changelog)
+Download latest version: [![Latest version](https://github.com/leaningtech/cheerpj-meta/blob/master/media/cheerpj-1.3-green.svg)](https://leaningtech.com/cheerpj/download/noncommercial/)  [![Latest version changelog](https://github.com/leaningtech/cheerpj-meta/blob/master/media/1.3-changelog-green.svg)](Changelog)
 
 Main project link: <http://www.leaningtech.com/cheerpj>
 
