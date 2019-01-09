@@ -16,7 +16,7 @@ https://cheerpjdemos.leaningtech.com/SwingDemo.html
 
 <img src="https://www.leaningtech.com/cheerpj/images/demo_1_swing.png" width="400">
 
-A few selected Java Swing examples to demonstrate how complex Swing GUI can be automatically converted to HTML5/JavaScript
+A few selected Java Swing examples to demonstrate how complex Swing GUI apps can be automatically converted to HTML5/JavaScript.
 
 Source: https://docs.oracle.com/javase/tutorial/uiswing/examples/components/index.html
 
