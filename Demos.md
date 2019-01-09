@@ -36,7 +36,7 @@ https://javafiddle.leaningtech.com/
 
 <img src="https://www.leaningtech.com/cheerpj/images/demo_4_fiddle.png" width="400">
 
-A playground to compile and run Java programs directly in the browser. Both console and GUI applications are supported. The standard ```javac``` compiler is used. Since ```javac``` is also written in Java the whole compiler runs in the browser, together with the compiled application.
+A playground to compile and run Java programs directly in the browser. Both console and GUI applications are supported. The standard ```javac``` compiler is used, since ```javac``` is also written in Java the whole compiler runs in the browser, together with the compiled application.
 
 Source: https://javafiddle.leaningtech.com/index.html (Inspect the page using the devtools)
 
