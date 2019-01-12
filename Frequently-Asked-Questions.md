@@ -68,6 +68,10 @@ Many first time users get stuck at this point. The most common issues are:
 
 The cross origin message you see happens as part of our automatic bug reporting system and it is not the real error. Something else is making your application crash, please report a bug here: https://github.com/leaningtech/cheerpj-meta/issues
 
+## Can I play Old School RuneScape using CheerpJ or the CheerpJ Applet Runner extension?
+
+Not yet. The main problem is that RuneScape requires low level network connections primitives (sockets) which are not provided by browsers at this time due to security concerns. In the future we might provide a paid add-on to the CheerpJ Applet Runner extension to support this use case via tunneling.
+
 ## What is the status of CheerpJ?
 
 CheerpJ 1.3, was released on December 5, 2018. CheerpJ is actively developed by [Leaning Technologies Ltd](https://www.leaningtechnologies.com), a British-Dutch company focused on compile-to-JavaScript and compile-to-WebAssembly solutions.
