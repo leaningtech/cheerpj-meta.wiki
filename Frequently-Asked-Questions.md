@@ -70,4 +70,4 @@ The cross origin message you see happens as part of our automatic bug reporting 
 
 ## What is the status of CheerpJ?
 
-CheerpJ 1.1, the second stable release of CheerpJ, was released on July 24, 2018. CheerpJ is actively developed by [Leaning Technologies Ltd](https://www.leaningtechnologies.com), a British-Dutch company focused on compile-to-JavaScript and compile-to-WebAssembly solutions.
+CheerpJ 1.3, was released on December 5, 2018. CheerpJ is actively developed by [Leaning Technologies Ltd](https://www.leaningtechnologies.com), a British-Dutch company focused on compile-to-JavaScript and compile-to-WebAssembly solutions.
