@@ -3,10 +3,10 @@
       * [Tutorial](./Tutorial)
   * [Demos](./Demos)
   * [Command Line Options](./Command-Line-Options)
-  * [API]
+  * API
       * [Runtime API](./Runtime-API)
       * [WebWorker API](./WebWorker-API)
-  * [Advanced topics]
+  * Advanced topics
       * [Startup time optimization](./Startup-time-optimization)
       * [File System support](./File-System-support)
       * [DOM and JavaScript interoperability](./DOM-and-JavaScript-interoperability)
