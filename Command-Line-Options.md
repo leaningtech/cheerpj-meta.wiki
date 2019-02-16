@@ -26,6 +26,10 @@ Generate a packed version of the input JAR. Debug information and all code are r
 
 Number of parallel compilation jobs
 
+### --work-dir=WORKDIRPATH
+
+A directory where all the JARs are unpacked. This is useful to speed up multiple compilations of the same JARs and to select a different disk when not enough free space is available in the temporary directory. Keep in mind that the directory passed to the option must be manually created _before_ the command is run.
+
 ### --natives=NATIVESPATH
 
 Root of the native JS implementations for classes in this JAR file
