@@ -1,3 +1,13 @@
+Version 1.4 - April 14th, 2019:
+
+	* Support Thread.interrupt
+	* Improved keycode conversion
+	* Improved AWT TextArea support
+	* Improved support for modal dialogs
+	* Fix support for non-ASCII Java fields
+	* Fix resolving of default methods from interfaces
+	* Minor fixes to reflection and code generation
+
 Version 1.3 - November 28th, 2018:
 
 	* Significantly faster font rendering
@@ -94,3 +104,4 @@ Version Beta 2 - Oct 13th, 2017:
 Version Beta 1 - Sep 27th, 2017:
 
 	* First public release
+
