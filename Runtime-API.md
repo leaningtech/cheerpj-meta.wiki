@@ -53,9 +53,11 @@ This option determines the level of verbosity of CheerpJ in reporting status upd
 
 ## ```listener```
 
-An object containing callbacks that CheerpJ will use to report various debugging information to the developer. **Please note that enabling any listener may have significant performance impact and should not be used in production**. Currently only the ```jsLoadReason``` callback is supported.
+An object containing callbacks that CheerpJ will use to report various information to the user. Currently only the ```jsLoadReason``` and ```preloadProgress``` callbacks are supported.
 
 ### ```jsLoadReason(scriptName, directReason, userReason)```
+
+**Please note that enabling this listener may have significant performance impact and should not be used in production**
 
 For each new .jar.js to be loaded, CheerpJ will call this function. This can be useful to debug the reason why some parts of the runtime are loaded, if unexpected.
 
@@ -69,6 +71,8 @@ Example usage:
 var cheerpjListener = {jsLoadReason:function(scriptName, directReason, userReason){ ... }};
 cheerpjInit({listener:cheerpjListener});
 ```
+
+### ```preloadProgress(loadedFiles, totalFiles)```
 
 ## ```logCanvasUpdates```
 
