@@ -74,7 +74,7 @@ cheerpjInit({listener:cheerpjListener});
 
 ### ```preloadProgress(loadedFiles, totalFiles)```
 
-This listener may be optionally used in combination with [[ preloading support | Startup_time_optimization#Preload_resources ]] to monitor the loading progress of the application. This can be used, for example, to display a loading/progress bar.
+This listener may be optionally used in combination with [[ preloading support | Startup-time-optimization#Preload-resources ]] to monitor the loading progress of the application. This can be used, for example, to display a loading/progress bar.
 
 ## ```logCanvasUpdates```
 
