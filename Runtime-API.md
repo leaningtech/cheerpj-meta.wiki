@@ -43,13 +43,39 @@ This method is to be invoked as follows: ```cheerpjInit({option:"value"});```
 
 All the supported options are described below.
 
-## ```status```
+## ```clipboardMode```
 
-This option determines the level of verbosity of CheerpJ in reporting status updates.
+By default CheerpJ supports an internal clipboard which is local to the Java application and is not integrated with the system clipboard. To change this behaviour you can initialize CheerpJ in the following way:
 
-* ```"default"```: Enables status reporting during initialization and short-lived "Loading..." messages every time new runtime code is being downloaded.
-* ```"splash"```: Enabled status reporting only during initialization. There will be no feedback after the first window is shown on screen.
-* ```"none"```: Disable all status reporting.
+```
+cheerpjInit({clipboardMode:"system"});
+```
+
+In ```system``` mode CheerpJ will share the clipboard with the system. Browsers enforce serious limitations on how the system clipboard can be accessed. In practice it is generally accessible when the ```Ctrl+C``` and ```Ctrl+V``` shortcuts are used (```Cmd+C``` and ```Cmd+V``` on MacOSX). Due to these limitations the UX when using ```clipboardMode:"system"``` is:
+
+- ```Ctrl+C```/```Cmd+C```: the user has to press the shortcut twice to give CheerpJ access to the system clipboard. CheerpJ will block the execution while waiting for the second ```Ctrl+C```.
+- ```Ctrl+V```/```Cmd+V```: this shortcut behaves normally, there is no difference with native execution.
+- Menu based Copy/Paste: ```Ctrl+C```/```Ctrl+V``` are needed to access the clipboard. CheerpJ will block the execution while waiting the appropriate shortcut.
+
+Commercial users adopting this integration have so far reported that this change in UX is not a significant burden for users. Moreover, in the future we plan to add an additional clipboard mode to take advantage of a new permission-based browser API which is currently being standardized. This future mode will provide native like user experience in all cases.
+
+## ```disableErrorReporting```
+
+CheerpJ automatically reports errors at runtime. Setting this option to ```true``` disables this system.
+
+Example:
+
+```
+cheerpjInit({disableErrorReporting:true});
+```
+
+## ```enableInputMethods```
+
+When this option is set to ```true``` CheerpJ will be able to receive text input from the input method framework of the platform. This is useful to support text input for languages such as Chinese, Japanese and Korean.
+
+## ```enableProguardTrace```
+
+When this option is set to ```true``` CheerpJ will automatically keep track of the classes actually used at runtime. Moreover, it will also keep track of classes which are accessed by reflection. After the application has been fully tested you can use the ```cjGetProguardConfiguration()``` function from the browser console to download a proguard configuration file (```cheerpj.pro```) that you can directly use with proguard to remove unneeded classes, methods and fields from the application, greatly reducing the download size and startup time.
 
 ## ```listener```
 
@@ -112,39 +138,13 @@ cheerpjInit({preloadResources:["/lts/file1","/lt/file2"]});
 
 See also [cjGetRuntimeResources](#cjGetRuntimeResources).
 
-## ```disableErrorReporting```
+## ```status```
 
-CheerpJ automatically reports errors at runtime. Setting this option to ```true``` disables this system.
+This option determines the level of verbosity of CheerpJ in reporting status updates.
 
-Example:
-
-```
-cheerpjInit({disableErrorReporting:true});
-```
-
-## ```clipboardMode```
-
-By default CheerpJ supports an internal clipboard which is local to the Java application and is not integrated with the system clipboard. To change this behaviour you can initialize CheerpJ in the following way:
-
-```
-cheerpjInit({clipboardMode:"system"});
-```
-
-In ```system``` mode CheerpJ will share the clipboard with the system. Browsers enforce serious limitations on how the system clipboard can be accessed. In practice it is generally accessible when the ```Ctrl+C``` and ```Ctrl+V``` shortcuts are used (```Cmd+C``` and ```Cmd+V``` on MacOSX). Due to these limitations the UX when using ```clipboardMode:"system"``` is:
-
-- ```Ctrl+C```/```Cmd+C```: the user has to press the shortcut twice to give CheerpJ access to the system clipboard. CheerpJ will block the execution while waiting for the second ```Ctrl+C```.
-- ```Ctrl+V```/```Cmd+V```: this shortcut behaves normally, there is no difference with native execution.
-- Menu based Copy/Paste: ```Ctrl+C```/```Ctrl+V``` are needed to access the clipboard. CheerpJ will block the execution while waiting the appropriate shortcut.
-
-Commercial users adopting this integration have so far reported that this change in UX is not a significant burden for users. Moreover, in the future we plan to add an additional clipboard mode to take advantage of a new permission-based browser API which is currently being standardized. This future mode will provide native like user experience in all cases.
-
-## ```enableProguardTrace```
-
-When this option is set to ```true``` CheerpJ will automatically keep track of the classes actually used at runtime. Moreover, it will also keep track of classes which are accessed by reflection. After the application has been fully tested you can use the ```cjGetProguardConfiguration()``` function from the browser console to download a proguard configuration file (```cheerpj.pro```) that you can directly use with proguard to remove unneeded classes, methods and fields from the application, greatly reducing the download size and startup time.
-
-## ```enableInputMethods```
-
-When this option is set to ```true``` CheerpJ will be able to receive text input from the input method framework of the platform. This is useful to support text input for languages such as Chinese, Japanese and Korean.
+* ```"default"```: Enables status reporting during initialization and short-lived "Loading..." messages every time new runtime code is being downloaded.
+* ```"splash"```: Enabled status reporting only during initialization. There will be no feedback after the first window is shown on screen.
+* ```"none"```: Disable all status reporting.
 
 # cheerpjCreateDisplay
 
