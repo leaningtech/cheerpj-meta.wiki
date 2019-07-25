@@ -41,7 +41,7 @@ where version is the specific runtime version you want to link to.
 
 This method is to be invoked as follows: ```cheerpjInit({option:"value"});```
 
-At this time only the ```status```, ```listener``` and ```logCanvasUpdates``` options are available.
+All the supported options are described below.
 
 ## ```status```
 
