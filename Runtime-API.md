@@ -77,6 +77,16 @@ When this option is set to ```true``` CheerpJ will be able to receive text input
 
 When this option is set to ```true``` CheerpJ will automatically keep track of the classes actually used at runtime. Moreover, it will also keep track of classes which are accessed by reflection. After the application has been fully tested you can use the ```cjGetProguardConfiguration()``` function from the browser console to download a proguard configuration file (```cheerpj.pro```) that you can directly use with proguard to remove unneeded classes, methods and fields from the application, greatly reducing the download size and startup time.
 
+## ```javaProperties```
+
+An array of Java properties in the form ```"key=value"```. Tjey will be defined on the System object (System properties). This option should be used if command line arguments in the form ```-Dkey=value``` are needed when using native Java.
+
+Example usage:
+
+```
+cheerpjInit({javaProperties:["prop1=value1","prop2=value2"]});
+```
+
 ## ```listener```
 
 An object containing callbacks that CheerpJ will use to report various information to the user. Currently only the ```jsLoadReason``` and ```preloadProgress``` callbacks are supported.
