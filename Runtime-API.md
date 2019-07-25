@@ -79,7 +79,7 @@ When this option is set to ```true``` CheerpJ will automatically keep track of t
 
 ## ```javaProperties```
 
-An array of Java properties in the form ```"key=value"```. They will be defined on the System object (System properties). This option should be used if command line arguments in the form ```-Dkey=value``` are needed when using native Java.
+An array of Java properties in the form ```"key=value"```. They will be defined on the System object (System properties). This option should be used if command line arguments in the form ```-Dkey=value``` are required when using native Java.
 
 Example usage:
 
