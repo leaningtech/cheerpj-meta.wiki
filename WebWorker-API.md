@@ -48,7 +48,7 @@ Executes a static Java method in the WebWorker contet
 w.cjCall("ClassName", "methodName", arg1, arg2).then(...)
 ```
 
-## CheerpJWorjer.cjResolveCall
+## CheerpJWorker.cjResolveCall
 
 Uses Java reflection to resolve the method and returns an opaque handle to it. This handle can then be used multiple times without using Java reflection again.
 
