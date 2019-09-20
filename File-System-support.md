@@ -13,7 +13,7 @@ CheerpJ filesystems are implemented as UNIX-style virtual filesystems with multi
 1. ```/app/``` → An HTTP-based read-only filesystem, used to access JARs and data from your local server.
 2. ```/files/``` → An IndexedDB-based, persistent read-write file system
 3. ```/lt/``` → Another HTTP-based read-only filesystem, pointing to the CheerpJ runtime
-4. ```/str/``` → A read-only filesystem to easily share JavaScript ````String```s or binary data (an ```Uint8Array```) with Java code
+4. ```/str/``` → A read-only filesystem to easily share JavaScript ```String```s or binary data (an ```Uint8Array```) with Java code
 
 # ```/app/``` mount point
 The /app/ mount point corresponds to a virtual read-only, HTTP-based filesystem. ```/app/``` is used to access JAR files and data from your local server.
