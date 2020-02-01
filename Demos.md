@@ -35,4 +35,4 @@ https://cheerpjdemos.leaningtech.com/OpenAstexViewer.html
 
 <img src="https://newsite.leaningtech.com/assets/img/leaningtech/demo_openastex.png" width="400">
 
-A fully working Java applet for protein visualization
+This demo highlights how complex Java applets can run in any browser using CheerpJ. This specific applet is a visualization tool for protein structures.
