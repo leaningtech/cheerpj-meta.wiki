@@ -1,5 +1,26 @@
 To showcase the capabilities of the CheerpJ compiler we have published several demos
 
+## OpenAstexViewer
+
+https://cheerpjdemos.leaningtech.com/OpenAstexViewer.html
+
+<img src="https://newsite.leaningtech.com/assets/img/leaningtech/demo_openastex.png" width="400">
+
+This demo highlights how complex Java applets can securely run in any browser using CheerpJ.
+
+This specific applet is a visualization tool for protein structures, the source code is available here: https://github.com/openastexviewer/openastexviewer
+
+
+## Swing examples:
+
+https://cheerpjdemos.leaningtech.com/SwingDemo.html
+
+<img src="https://oldsite.leaningtech.com/cheerpj/images/demo_1_swing.png" width="400">
+
+A few selected Java Swing examples to demonstrate how complex Swing GUI apps can be automatically converted to HTML5/JavaScript.
+
+Source: https://docs.oracle.com/javase/tutorial/uiswing/examples/components/index.html
+
 ## JavaFiddle
 
 https://javafiddle.leaningtech.com/
@@ -19,22 +40,3 @@ Edit PDFs fully client side using the industry standard [iText](https://itextpdf
 
 Source: https://cheerpjdemos.leaningtech.com/itextCheerpJDemo.js
 
-## Swing examples:
-
-https://cheerpjdemos.leaningtech.com/SwingDemo.html
-
-<img src="https://oldsite.leaningtech.com/cheerpj/images/demo_1_swing.png" width="400">
-
-A few selected Java Swing examples to demonstrate how complex Swing GUI apps can be automatically converted to HTML5/JavaScript.
-
-Source: https://docs.oracle.com/javase/tutorial/uiswing/examples/components/index.html
-
-## OpenAstexViewer
-
-https://cheerpjdemos.leaningtech.com/OpenAstexViewer.html
-
-<img src="https://newsite.leaningtech.com/assets/img/leaningtech/demo_openastex.png" width="400">
-
-This demo highlights how complex Java applets can securely run in any browser using CheerpJ.
-
-This specific applet is a visualization tool for protein structures, the source code is available here: https://github.com/openastexviewer/openastexviewer
