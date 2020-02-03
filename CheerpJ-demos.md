@@ -4,12 +4,11 @@ To showcase the capabilities of the CheerpJ compiler we have published several d
 
 https://cheerpjdemos.leaningtech.com/OpenAstexViewer.html
 
-<img src="https://newsite.leaningtech.com/assets/img/leaningtech/demo_openastex.png" width="400">
+<img src="https://www.leaningtech.com/assets/img/leaningtech/demo_openastex.png" width="400">
 
-This demo highlights how complex Java applets can securely run in any browser using CheerpJ.
+This demo highlights how complex Java applets with 3D rendering can efficiently and safely run in any browser using CheerpJ.
 
 This specific applet is a visualization tool for protein structures, the source code is available here: https://github.com/openastexviewer/openastexviewer
-
 
 ## Swing examples:
 
