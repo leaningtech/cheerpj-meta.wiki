@@ -2,6 +2,8 @@ This page will help you getting started with CheerpJ and converting your first J
 
 To start, make sure to download the latest available version of CheerpJ [here](http://www.leaningtech.com/pages/cheerpj.html#Download). Decompress the Cheerpj preview archive anywhere, for example in ```~/cheerpj_preview```.
 
+**Important:** Converting an applet is documented at the bottom of this page.
+
 # Converting a single JAR to a JAR.JS file
 
 ```cheerpjfy.py``` is an helper script that automatically takes care of unpacking, compiling and optimising a whole JAR archive. Using ```cheerpjfy.py``` is the recommended way of compiling applications and libraries using CheerpJ.
