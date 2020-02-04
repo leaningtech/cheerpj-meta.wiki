@@ -1,6 +1,6 @@
 This page will help you getting started with CheerpJ and converting your first Java application to JavaScript in no time.
 
-To start, make sure to download the latest available version of CheerpJ [here](http://www.leaningtech.com/cheerpj/download/noncommercial/). Decompress the Cheerpj preview archive anywhere, for example in ```~/cheerpj_preview```.
+To start, make sure to download the latest available version of CheerpJ [here](http://www.leaningtech.com/pages/cheerpj.html#Download). Decompress the Cheerpj preview archive anywhere, for example in ```~/cheerpj_preview```.
 
 # Converting a single JAR to a JAR.JS file
 
