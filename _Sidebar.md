@@ -1,7 +1,7 @@
   * [Home](./Home)
   * [Getting Started](./Getting-Started)
       * [Tutorial](./Tutorial)
-  * [Demos](./Demos)
+  * [Demos](./CheerpJ-demos)
   * [Command Line Options](./Command-Line-Options)
   * API
       * [Runtime API](./Runtime-API)
