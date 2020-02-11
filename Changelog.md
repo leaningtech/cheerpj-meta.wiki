@@ -1,3 +1,18 @@
+Version 2.0 - February 4th, 2020
+
+	* Introduction of WebAssembly runtime modules
+	* Extended file system support to read, write and delete (IndexedDB backend)
+	* New read-only filesystem in /str/ for Strings or binary data
+	* Improved event handling, mouse interaction and focus
+	* Extend support for charsets
+	* Improved robustness to invalid classes often present in real-world JAR archives
+	* Improved isolation of CheerpJ symbols
+	* Improved support to multi-threading, in particular Thread.interrupt
+	* Use the CFGStackifier algorithm to synthesize control flow in generated code
+	* New API to receive preloading notification (allows to build custom progress bars)
+	* Improved detection of Applets on HTML pages
+	* Improved packaging for MacOS
+
 Version 1.4 - April 14th, 2019:
 
 	* Support Thread.interrupt
