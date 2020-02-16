@@ -34,6 +34,6 @@ A directory where all the JARs are unpacked. This is useful to speed up multiple
 
 Root of the native JS implementations for classes in this JAR file
 
-### --stub-natives=STUBNATIVES
+### --stub-natives=NATIVESPATH
 
-Generate stubs for all native methods for classes in this JAR
+Generate stubs for all native methods from classes in this JAR. The parameter must be an existing directory, it will be populated with new JS files for each class having native methods. **Note**: Existing files in the passed directory will be overwritten.
