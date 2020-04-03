@@ -7,7 +7,7 @@ Version 2.1 - April 3rd, 2020
 	* Improved robustness of the AOT compiler
 	* Further improvements to native Java reflection support
 	* Improved JavaScript interaction robustness
- 	* Fixed support for --stub-natives in `cheerpjfy.py`
+ 	* Fixed support for --stub-natives in cheerpjfy.py
 	* Code size improvements
 
 Version 2.0 - February 4th, 2020
