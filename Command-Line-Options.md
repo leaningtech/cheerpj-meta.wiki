@@ -1,7 +1,7 @@
 The basic usage of the ```cheerpjfy.py``` build script is:
 
 ```
-~/cheerpj_preview/cheerpjfy.py application.jar
+./cheerpjfy.py application.jar
 ```
 
 The script also accept various command line options to customize the JAR.JS compilation process.
@@ -36,4 +36,4 @@ Root of the native JS implementations for classes in this JAR file
 
 ### --stub-natives=NATIVESPATH
 
-Generate stubs for all native methods from classes in this JAR. The parameter must be an existing directory, it will be populated with new JS files for each class having native methods. **Note**: Existing files in the passed directory will be overwritten.
+Generate stubs for all native methods from classes in this JAR. The parameter must be an existing directory, it will be populated with new JavaScript files for each class having native methods. **Note**: Existing files in the passed directory will be overwritten.
