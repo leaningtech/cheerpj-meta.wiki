@@ -69,6 +69,16 @@ Example:
 cheerpjInit({disableErrorReporting:true});
 ```
 
+## ```disableLoadTimeReporting```
+
+CheerpJ automatically get data about loading time. Setting this option to ```true``` disables this system.
+
+Example:
+
+```
+cheerpjInit({disableLoadTimeReporting:true});
+```
+
 ## ```enableInputMethods```
 
 When this option is set to ```true``` CheerpJ will be able to receive text input from the input method framework of the platform. This is useful to support text input for languages such as Chinese, Japanese and Korean.
