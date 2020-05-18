@@ -58,11 +58,11 @@ done
   <script>
       cheerpjInit();
       cheerpjCreateDisplay(800,600);
-      cheerpjRunMain("AppClass", "/app/my_application_archive.jar:/app/my_dependency_archive.jar"); 
+      cheerpjRunMain("ChangeThisToYourClassName", "/app/my_application_archive.jar:/app/my_dependency_archive.jar"); 
   </script>
 </html>
 ```
-This page will initialize the CheerpJ system, create a graphical environment to contain all Java windows and then execute the ```main``` method of ```AppClass```. The second parameter of cheerpjRunMain is a ```:``` separated list of JARs where application classes can be found (the classpath). The ```/app/``` is a virtual file system mount point that reference the root of the web server this page is loaded from.
+This page will initialize the CheerpJ system, create a graphical environment to contain all Java windows and then execute the ```main``` method of ```ChangeThisToYourClassName```. The second parameter of cheerpjRunMain is a ```:``` separated list of JARs where application classes can be found (the classpath). The ```/app/``` is a virtual file system mount point that reference the root of the web server this page is loaded from.
 
 You can now serve this web page on a simple http server, such as the http-server utility.
 ```
