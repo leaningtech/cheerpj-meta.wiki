@@ -26,7 +26,7 @@ A basic HTML file to load a CheerpJ application will look as follows:
 
 To load the most recent runtime, use the following link:
 ```html
-<script src="https://cjrtnc.leaningtech.com/latest/loader.js"></script>
+<script src="https://cjrtnc.leaningtech.com/2.1/loader.js"></script>
 ```
 
 More in general, you can use this line:
