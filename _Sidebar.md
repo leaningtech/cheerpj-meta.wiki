@@ -10,6 +10,6 @@
       * [Startup time optimization](./Startup-time-optimization)
       * [File System support](./File-System-support)
       * [DOM and JavaScript interoperability](./DOM-and-JavaScript-interoperability)
-      * [Implementing Java native methods in JS](./Implementing-Java-native-methods-in-JS)
+      * [Implementing Java native methods in JavaScript](./Implementing-Java-native-methods-in-JavaScript)
   * [Changelog](./Changelog)
   * [Frequently Asked Questions](./Frequently-Asked-Questions)
