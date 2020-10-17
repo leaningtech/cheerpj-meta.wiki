@@ -181,7 +181,7 @@ The ```width``` and ```height``` parameter represent the display area size in CS
 The most common way of starting an application is to use the ```cheerpjRunMain``` API, which lets you execute the static main method of a Java class in the classpath.
 
 ```
-cherpjRunMain("fully.qualified.class.name", "/app/my_application_archive.jar:/app/my_dependency_archive.jar", arg1, arg2);
+cheerpjRunMain("fully.qualified.class.name", "/app/my_application_archive.jar:/app/my_dependency_archive.jar", arg1, arg2);
 ```
 
 Alternatively, if your JAR is designed to be executed with ```java -jar my_application_archive.jar```, you can use this simpler API.
@@ -193,7 +193,7 @@ cheerpjRunJar("/app/my_application_archive.jar", arg1, arg2);
 Optionally, if your JAR also need additional dependencies, you can use.
 
 ```
-cheerpjRunJarWithClassPath("/app/my_application_archive.jar", "/app/my_dependency_archive.jar", arg1, arg2);
+cheerpjRunJarWithClasspath("/app/my_application_archive.jar", "/app/my_dependency_archive.jar", arg1, arg2);
 ```
 
 In all cases the arguments should be JavaScript Strings.
