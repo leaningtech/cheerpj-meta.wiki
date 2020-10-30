@@ -146,6 +146,29 @@ Example:
 cheerpjInit({logCanvasUpdates:true});
 ```
 
+## ```overrideShortcuts```
+
+Some applications needs to internally handle keyboard shortcuts which are also used by the browser, for example Ctrl+F. Most users expect the standard browser behavior for these shortcuts and CheerpJ does not, by default, override them in any way.
+
+A CheerpJ-converted application can take control of additional shortcuts by providing a callback function as the ```overrideShortcuts``` options of ```cheerpjInit````. This callback receives the ```KeyboardEvent``` coming from the browser and should return ```true``` if the default browser behaviour should be prevented.
+
+Whenever possible we recommend _not_ to use browser reserved shortcuts, to maintain a consistent user experience. In any case, the following limitations apply:
+
+* Some shortcuts (Ctrl+T, Ctrl+N, Ctrl+W) are reserved by the browser and never received by the page itself. These _cannot_ be overridden
+* Overriding (Ctrl+C/Ctrl+V) will prevent ```clipboardMode:"system"``` from working correctly.
+
+Example:
+
+```
+cheerpjInit({overrideShortcuts:function(e)
+{
+    // Let Java handle Ctrl+F
+    if(e.ctrlKey && e.keyCode == 70)
+      return true;
+    return false;
+}});
+```
+
 ## ```preloadResources```<a name="preloadResources"></a>
 
 By using ```preloadResources```, you can provide CheerpJ with a list of runtime files which you know in advance will be  required for the specific application. The list should be given as a JavaScript array of strings.
