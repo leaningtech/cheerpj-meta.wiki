@@ -189,6 +189,21 @@ This option determines the level of verbosity of CheerpJ in reporting status upd
 * ```"splash"```: Enabled status reporting only during initialization. There will be no feedback after the first window is shown on screen.
 * ```"none"```: Disable all status reporting.
 
+## ```appletParamFilter```
+
+Some applications may need to have some parameter modified before getting those inside the applet.
+
+Example:
+
+```
+cheerpjInit({appletParamFilter:function(name, value)
+{
+    if(name==="httpServer")
+        return value.replace("http", "https");
+    return value;
+}});
+```
+
 # cheerpjCreateDisplay
 
 This method will create the HTML element that will contain all Java windows. It is only required to run graphical applications.
