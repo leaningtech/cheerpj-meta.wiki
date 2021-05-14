@@ -1,3 +1,16 @@
+Version 2.2 - May 14th, 2021:
+
+	* Optimized exception handling
+	* Extended JNI support
+	* Improved file system emulation
+	* Improved HTTP networking support
+	* Improved AWT support
+	* Improved audio support
+	* Improved reflection support
+	* Improved applet parsing robustness
+	* Improved correctness of 32-bit floating point
+	* Improved correctness of class private methods
+
 Version 2.1 - April 3rd, 2020
 
 	* Optimized exception handling
