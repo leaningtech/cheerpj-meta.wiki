@@ -48,6 +48,10 @@ This said, depending on the application, it is often possible to remove a lot of
 
 Yes, it should. However, this has not been one of our areas of focus so far.
 
+## When compiling my application I see the message ```Failure compiling MyFile.class```, but cheerpjfy continues to execute with no errors
+
+This means that it was not possible to use the new codegen. Cheerpj will use, for this class, the legacy codegen. This might happen for multiple classes in the same .jar, 
+
 ## My Java application needs to get data over the network, but I only get ```SocketException```s
 
 In the browser environment it is not possible to use sockets to connect to arbitrary ports. As a special exception CheerpJ provides a custom HTTP/HTTPS handler (based on XHR) that can be used to get data over HTTP and use REST APIs. To enable this handler please set the property ```java.protocol.handler.pkgs=com.leaningtech.handlers``` during the ```cheerpjInit``` call, for example:
