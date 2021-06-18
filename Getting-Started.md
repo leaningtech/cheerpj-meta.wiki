@@ -43,7 +43,7 @@ do
 done
 ```
 
-# Basic HTML page for testing
+# Basic HTML page for testing a Java application
 
 ```html
 <!DOCTYPE html>
@@ -77,7 +77,28 @@ To support all browsers, you can add the following tags to your page:
 
 ```
 <script src="https://cjrtnc.leaningtech.com/2.2/loader.js"></script>
-<script>cheerpjInit();</script>
+<script>cheerpjInit({enablePreciseAppletArchives:true});</script>
 ```
 
-This should be sufficient to get the applet to run on any browser, with the pre-compiled JAR.JS's files deployed in the same directory of the the original JAR files. The ```cheerpjInit();``` call can be done during page initialization, to avoid potential conflicts with native java we recommend replacing the original HTML tag with ```cheerpj-``` prefixed version. You should use ```<cheerpj-applet>```, ```<cheerpj-object>``` or ```<cheerpj-embed>``` depending on the original tag.
+This should be sufficient to get the applet to run on any browser, with the pre-compiled JAR.JS's files deployed in the same directory of the the original JAR files. The ```cheerpjInit({enablePreciseAppletArchives:true});``` call can be done during page initialization.
+
+To avoid potential conflicts with native Java we recommend replacing the original HTML tag with ```cheerpj-``` prefixed version. You should use ```<cheerpj-applet>```, ```<cheerpj-object>``` or ```<cheerpj-embed>``` depending on the original tag.
+
+# Basic HTML page for testing a Java applet
+
+```
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>CheerpJ applet test</title>
+        <script src=" https://cjrtnc.leaningtech.com/2.2/loader.js"></script>
+        <script>cheerpjInit({enablePreciseAppletArchives:true});</script>
+    </head>
+    <body>
+        <cheerpj-applet archive="Example.jar" code="ExamplePath.ExampleApplet" height="900" width="900">
+            <p>not able to load Java applet</p>
+        </cheerpj-applet>
+    </body>
+</html>
+```
