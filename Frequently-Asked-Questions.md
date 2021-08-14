@@ -83,4 +83,4 @@ Not yet. The main problem is that RuneScape requires low level network connectio
 
 ## What is the status of CheerpJ?
 
-CheerpJ 2.2, was released on April 6, 2020. CheerpJ is actively developed by [Leaning Technologies Ltd](https://www.leaningtech.com), a British-Dutch company focused on compile-to-JavaScript and compile-to-WebAssembly solutions.
+CheerpJ 2.2, was released on 14th May, 2020. CheerpJ is actively developed by [Leaning Technologies Ltd](https://www.leaningtech.com), a British-Dutch company focused on compile-to-JavaScript and compile-to-WebAssembly solutions.
